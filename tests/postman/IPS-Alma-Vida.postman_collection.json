@@ -1,0 +1,160 @@
+{
+  "info": {
+    "_postman_id": "66bb7865-5f16-42c6-aeac-b27ad630061b",
+    "name": "IPS Alma Vida - API REST",
+    "description": "Pruebas autenticadas de CRUD, validación y respuestas HTTP con Laravel Sanctum. Registra previamente un usuario desde la interfaz y configura email/password; el primer request obtiene un token bearer.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost/ips_ing_web" },
+    { "key": "email", "value": "" },
+    { "key": "password", "value": "" },
+    { "key": "apiToken", "value": "" },
+    { "key": "empresaId", "value": "" },
+    { "key": "pacienteId", "value": "" },
+    { "key": "citaId", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{apiToken}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Autenticación",
+      "item": [
+        {
+          "name": "Iniciar sesión",
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"email\":\"{{email}}\",\"password\":\"{{password}}\"}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/login"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login devuelve un token', function () { pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.set('apiToken', pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Empresas",
+      "item": [
+        {
+          "name": "Listar empresas (GET)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/empresas" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Lista empresas con 200', function () { pm.response.to.have.status(200); });", "pm.test('Respuesta contiene data', function () { pm.expect(pm.response.json()).to.have.property('data'); });"] } }]
+        },
+        {
+          "name": "Crear empresa (POST)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"nombre\":\"Empresa ACA de prueba\",\"nit\":\"ACA-{{timestamp}}\",\"direccion\":\"Bogota\",\"telefono\":\"3001234567\"}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/empresas"
+          },
+          "event": [{ "listen": "prerequest", "script": { "type": "text/javascript", "exec": ["pm.collectionVariables.set('timestamp', Date.now().toString());"] } }, { "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Empresa creada con 201', function () { pm.response.to.have.status(201); });", "pm.collectionVariables.set('empresaId', pm.response.json().data.id);"] } }]
+        },
+        {
+          "name": "Rechazar empresa inválida (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"nombre\":\"\"}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/empresas"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Entrada inválida responde 400', function () { pm.response.to.have.status(400); });", "pm.test('Error estructurado', function () { pm.expect(pm.response.json().error).to.have.property('code', 'VALIDATION_ERROR'); });"] } }]
+        }
+      ]
+    },
+    {
+      "name": "Pacientes",
+      "item": [
+        {
+          "name": "Crear paciente asociado (POST)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"nombre_completo\":\"Paciente ACA de prueba\",\"tipo_documento\":\"CC\",\"numero_documento\":\"ACA-{{timestamp}}\",\"empresa_id\":{{empresaId}},\"edad\":30}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/pacientes"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Paciente creado con 201', function () { pm.response.to.have.status(201); });", "pm.collectionVariables.set('pacienteId', pm.response.json().data.id);"] } }]
+        },
+        {
+          "name": "Actualizar paciente parcialmente (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"eps\":\"Sura\"}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/pacientes/{{pacienteId}}"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Paciente actualizado con 200', function () { pm.response.to.have.status(200); });", "pm.test('Cambio persistido', function () { pm.expect(pm.response.json().data.eps).to.eql('Sura'); });"] } }]
+        },
+        {
+          "name": "Consultar paciente inexistente (404)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/pacientes/999999999" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Recurso inexistente responde 404', function () { pm.response.to.have.status(404); });"] } }]
+        }
+      ]
+    },
+    {
+      "name": "Citas",
+      "item": [
+        {
+          "name": "Crear cita (POST)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"paciente_id\":{{pacienteId}},\"tipo_examen\":\"Sangre\",\"fecha_cita\":\"2027-01-15T10:00:00\"}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/citas"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Cita creada con 201', function () { pm.response.to.have.status(201); });", "pm.collectionVariables.set('citaId', pm.response.json().data.id);"] } }]
+        },
+        {
+          "name": "Listar citas relacionadas (GET)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/citas" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Listado de citas responde 200', function () { pm.response.to.have.status(200); });"] } }]
+        },
+        {
+          "name": "Reemplazar cita (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"paciente_id\":{{pacienteId}},\"tipo_examen\":\"Orina\",\"fecha_cita\":\"2027-01-15T11:00:00\"}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/citas/{{citaId}}"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Cita reemplazada con 200', function () { pm.response.to.have.status(200); });", "pm.test('Nuevo examen persistido', function () { pm.expect(pm.response.json().data.tipo_examen).to.eql('Orina'); });"] } }]
+        },
+        {
+          "name": "Eliminar cita (DELETE)",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/citas/{{citaId}}" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Cita eliminada con 204', function () { pm.response.to.have.status(204); });"] } }]
+        }
+      ]
+    },
+    {
+      "name": "Limpieza de datos de prueba",
+      "item": [
+        {
+          "name": "Eliminar paciente ACA (DELETE)",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/pacientes/{{pacienteId}}" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Paciente eliminado con 204', function () { pm.response.to.have.status(204); });"] } }]
+        },
+        {
+          "name": "Eliminar empresa ACA (DELETE)",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/empresas/{{empresaId}}" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Empresa eliminada con 204', function () { pm.response.to.have.status(204); });"] } }]
+        }
+      ]
+    }
+  ]
+}
