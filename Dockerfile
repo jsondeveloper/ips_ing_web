@@ -23,3 +23,5 @@ ARG COMPOSER_NO_DEV=--no-dev
 RUN composer install --working-dir=/var/www/html/backend ${COMPOSER_NO_DEV} --optimize-autoloader --no-interaction \
     && chown -R www-data:www-data /var/www/html/backend/storage /var/www/html/backend/bootstrap/cache \
     && chown -R www-data:www-data /var/www/html
+
+ENV CACHE_STORE=file
