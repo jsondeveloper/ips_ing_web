@@ -1,43 +1,114 @@
 # IPS Alma Vida
 
-Sistema de gestión de empresas, pacientes y citas médicas. La interfaz PHP/Bootstrap está separada en `frontend/`; la API REST Laravel 13 y Sanctum vive en `backend/`. Ambas usan MongoDB.
+Sistema web para gestionar empresas, pacientes y citas médicas. Incluye una interfaz PHP/Bootstrap, una API REST Laravel 13 protegida con Sanctum y MongoDB Atlas como base de datos.
 
-## Estructura
+## Funcionalidades
+
+- Registro, inicio y cierre de sesión.
+- Dashboard y calendario de citas.
+- Gestión de empresas, pacientes y citas (crear, listar y editar).
+- Tipos de examen disponibles: sangre, orina, rayos X, ultrasonido y electrocardiograma.
+- Interfaz adaptable a escritorio y dispositivos móviles.
+- API autenticada con tokens Bearer de Sanctum.
+
+Después de iniciar sesión, las vistas se cargan dentro del área principal de la aplicación. La URL del dashboard permanece en la raíz (`/`). Las páginas de autenticación usan `/login` y `/register`; las rutas internas PHP redirigen a esas rutas limpias.
+
+## Arquitectura
 
 ```text
-frontend/                 Interfaz PHP/Bootstrap
-  app/                    Vistas, autenticación, assets, controladores y modelos MongoDB
-  config/                 Conexión compartida a MongoDB
-  img/                    Imágenes de la interfaz
-  index.php               Entrada de la interfaz
-backend/                  API REST Laravel 13, Sanctum, Eloquent y MongoDB
-api/                      Puente /api a Laravel que reenvía el bearer Authorization
-index.php                 Entrada de compatibilidad que carga frontend/index.php
+Navegador
+   |
+   v
+Apache/PHP en Docker o Render
+   |-- frontend/   Interfaz PHP y Bootstrap
+   |-- api/        Puente hacia la API Laravel
+   |-- backend/    API Laravel 13, Sanctum y MongoDB Laravel
+   |
+   v
+MongoDB Atlas
 ```
 
-La raíz conserva `index.php` como entrada pública para mantener `http://localhost:8080`; la interfaz real queda en `frontend/` y Laravel permanece en `backend/`.
+- `frontend/`: vistas, modelos PHP que consultan MongoDB y recursos de interfaz.
+- `backend/`: API Laravel, autenticación Sanctum, modelos y seeders.
+- `api/`: puente público `/api` que envía las solicitudes a Laravel y conserva el encabezado `Authorization`.
+- La interfaz y la API comparten la base configurada con `MONGODB_URI` y `MONGODB_DATABASE`.
 
-## Ejecución local con Docker y MongoDB Atlas
+Endpoints principales de la API:
 
-La aplicación se ejecuta en Docker Desktop en tu computador. MongoDB Atlas aloja únicamente la base de datos; no se despliega la aplicación en AWS ni en otro servidor en la nube.
+- `POST /api/login`: valida credenciales y devuelve un token Sanctum.
+- `POST /api/logout`: revoca el token actual.
+- `/api/empresas`, `/api/pacientes` y `/api/citas`: recursos protegidos; requieren `Authorization: Bearer <token>`.
 
-1. Crea un cluster gratuito en MongoDB Atlas, un usuario de base de datos y autoriza la IP pública desde la que te conectas. No permitas todas las IP (`0.0.0.0/0`).
-2. Si todavía no tienes `.env`, créalo copiando `.env.example`. Reemplaza `MONGODB_URI` por la URI de tu cluster y codifica para URL los caracteres especiales de la contraseña.
-3. Genera una clave con `docker run --rm php:8.4-cli php -r "echo 'base64:' . base64_encode(random_bytes(32)) . PHP_EOL;"` y reemplaza el valor de `LARAVEL_APP_KEY` en `.env`.
-4. Desde la raíz, ejecuta `docker compose up --build -d`.
-5. Abre `http://localhost:8080`, crea una cuenta e inicia sesión. Al iniciar, se cargan en Atlas los datos ficticios de demostración de forma idempotente.
-6. Para apagar la aplicación: `docker compose down`. Los datos permanecen en MongoDB Atlas.
+La colección de Postman está en [`tests/postman/IPS-Alma-Vida.postman_collection.json`](tests/postman/IPS-Alma-Vida.postman_collection.json).
 
-La aplicación solo acepta conexiones desde el mismo computador (`127.0.0.1`). No publiques el archivo `.env`, la URI ni las credenciales de Atlas.
+## Ejecución local con Docker
 
-## Desarrollo local
+Requisitos: Docker Desktop con Docker Compose y una base MongoDB Atlas accesible.
 
-- PHP 8.4.1 o superior, la extensión MongoDB y Composer.
-- Copia `backend/.env.example` a `backend/.env`, configura la URI de Atlas y `MONGODB_DATABASE`; ejecuta `composer install` y `php artisan key:generate` desde `backend`.
-- Usa Apache con `mod_rewrite` y `.htaccess` habilitado para servir la interfaz y enrutar `/api` a Laravel.
-- Con Docker, carga citas ficticias en cada día del mes actual y el siguiente ejecutando `docker compose exec web php backend/artisan db:seed --class=Database\Seeders\CalendarDemoSeeder --force`.
-- Ejecuta las pruebas con `docker compose exec web sh -c "cd backend && php artisan test"`. La suite usa la base Atlas separada `ips_almavida_testing` y limpia sus colecciones; configura permisos `readWrite` para esa base, nunca ejecutes pruebas contra `ips_almavida`.
+1. Crea un cluster y un usuario de base de datos en Atlas. Autoriza la IP desde la que se conectará la aplicación; no uses `0.0.0.0/0` salvo que comprendas el riesgo.
+2. Desde PowerShell, en la raíz del repositorio, crea el archivo local de configuración:
 
-La API documentada y el borrador del informe están en [docs/ACA.md](docs/ACA.md); importa [tests/postman/IPS-Alma-Vida.postman_collection.json](tests/postman/IPS-Alma-Vida.postman_collection.json) para probar los endpoints. Crea una cuenta desde la interfaz, configura sus credenciales en Postman y ejecuta la petición de login para obtener un token Sanctum.
+   ```powershell
+   if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+   ```
 
-La guía paso a paso para ejecutar la aplicación localmente y usar Atlas como base de datos está en [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+3. Configura `MONGODB_URI` y `MONGODB_DATABASE` en `.env`. Genera una clave Laravel:
+
+   ```powershell
+   docker run --rm php:8.4-cli php -r "echo 'base64:' . base64_encode(random_bytes(32)) . PHP_EOL;"
+   ```
+
+   Guarda el resultado en `LARAVEL_APP_KEY`. Docker Compose la pasa a Laravel como `APP_KEY`.
+
+4. Construye e inicia la aplicación:
+
+   ```powershell
+   docker compose up --build -d
+   docker compose ps
+   ```
+
+5. Abre `http://localhost:8080`. Si no hay sesión, la aplicación muestra `/login`; el registro está en `/register`. Al iniciar sesión, se abre el dashboard.
+
+Al arrancar, el contenedor inicializa índices y carga datos ficticios de demostración en Atlas. El seeder es idempotente y no elimina los datos existentes. El puerto local está ligado a `127.0.0.1`, por lo que la aplicación no se publica en la red local.
+
+Comandos útiles:
+
+```powershell
+docker compose logs --tail=100 web
+docker compose down
+```
+
+La guía local detallada está en [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
+
+## Despliegue en Render
+
+La aplicación también está desplegada como servicio Docker en Render: [ips-ing-web.onrender.com](https://ips-ing-web.onrender.com). Render construye el `Dockerfile` desde la raíz del repositorio; no utiliza las variables declaradas únicamente en `docker-compose.yml` ni lee el `.env` local.
+
+Configura las variables secretas desde **Render → Environment**:
+
+| Variable | Uso |
+|---|---|
+| `APP_KEY` | Clave de Laravel. En Render se llama `APP_KEY`; localmente Docker Compose la obtiene de `LARAVEL_APP_KEY`. |
+| `DB_CONNECTION` | `mongodb`. |
+| `MONGODB_URI` | URI privada de conexión a MongoDB Atlas. |
+| `MONGODB_DATABASE` | Nombre de la base de datos. |
+| `APP_ENV` | `production`. |
+| `APP_DEBUG` | `false` en producción. |
+
+El `Dockerfile` usa `CACHE_STORE=file` para que el limitador de solicitudes de Laravel funcione con MongoDB, y `LOG_CHANNEL=stderr` para que los errores de Laravel aparezcan en los logs de Render. Si se define `CACHE_STORE` manualmente en Render, su valor debe ser `file`. Autoriza en Atlas las direcciones de salida que Render documenta para el servicio.
+
+Render despliega automáticamente al subir cambios a la rama configurada si **Auto-Deploy** está habilitado. Si no, inicia **Manual Deploy → Deploy latest commit** y espera a que el servicio quede `Live`.
+
+## Desarrollo y pruebas
+
+Para desarrollo sin Docker se necesita PHP 8.4 o superior, la extensión de MongoDB, Composer y Apache con `mod_rewrite`. La API está en `backend/`; configura sus variables de entorno antes de ejecutar Composer y Artisan.
+
+Ejecuta la suite desde Docker:
+
+```powershell
+docker compose exec web sh -c "cd backend && php artisan test"
+```
+
+Las pruebas usan la base Atlas separada `ips_almavida_testing` y limpian sus colecciones. El usuario de Atlas necesita permiso `readWrite` sobre esa base. Nunca apuntes las pruebas a la base de producción.
+
+No subas `.env`, URI, contraseñas ni claves a GitHub. El archivo `.env` local está excluido por `.gitignore`; usa Render Environment para los secretos del despliegue.
