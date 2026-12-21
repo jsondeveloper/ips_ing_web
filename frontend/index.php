@@ -308,7 +308,7 @@ aria-label="Abrir menú de navegación">
 </div>
 <div class="usuario-box">
 <div class="mb-2"><i class="bi bi-person-circle"></i> <b><?= htmlspecialchars($_SESSION['usuario']) ?></b></div>
-<a href="frontend/app/auth/logout.php" class="logout-link"><i class="bi bi-box-arrow-right"></i> Cerrar sesión</a>
+<a href="/logout" class="logout-link"><i class="bi bi-box-arrow-right"></i> Cerrar sesión</a>
 </div>
 </div>
 </div>
@@ -351,7 +351,7 @@ aria-label="Abrir menú de navegación">
 <b><?= htmlspecialchars($_SESSION['usuario']) ?></b>
 </div>
 
-<a href="frontend/app/auth/logout.php" class="logout-link">
+<a href="/logout" class="logout-link">
 <i class="bi bi-box-arrow-right"></i> Cerrar sesión
 </a>
 
@@ -433,7 +433,7 @@ iframe.classList.add("salida");
 
 });
 
-document.querySelectorAll('a[href="frontend/app/auth/logout.php"]').forEach(link=>{
+document.querySelectorAll('a[href="/logout"]').forEach(link=>{
 link.addEventListener('click',event=>{
 const token=sessionStorage.getItem('apiToken');
 if(!token){

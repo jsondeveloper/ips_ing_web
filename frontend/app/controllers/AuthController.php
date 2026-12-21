@@ -17,11 +17,11 @@ if($accion=="login"){
 
     if($user && password_verify($password,$user['password'])){
         $_SESSION['usuario']=$user['nombre'];
-        header("Location: ../../../");
+        header("Location: /login");
         exit;
     } else {
         // Redirigir al login con error
-        header("Location: ../auth/login.php?error=1&email=".urlencode($email));
+        header("Location: /login");
         exit;
     }
 
@@ -37,13 +37,13 @@ $existe=$usuario->buscarPorEmail($email);
 
 if($existe){
 
-header("Location: ../auth/register.php?error=email&correo=".urlencode($email));
+header("Location: /register?error=email&correo=".urlencode($email));
 
 }else{
 
 $usuario->registrar($nombre,$email,$password);
 
-header("Location: ../auth/login.php?success=1");
+header("Location: /");
 
 }
 

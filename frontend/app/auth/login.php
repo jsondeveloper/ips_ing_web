@@ -9,8 +9,8 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-<link rel="stylesheet" href="../assets/css/responsive.css">
-<link rel="icon" href="../../img/icon.png" type="image/png">
+<link rel="stylesheet" href="/frontend/app/assets/css/responsive.css">
+<link rel="icon" href="/frontend/img/icon.png" type="image/png">
 <script>
 document.addEventListener("contextmenu", function(e){
 e.preventDefault();
@@ -135,7 +135,7 @@ font-size:0.85rem;
 
 <div class="card-body">
 
-<img class="logo" src="../../img/logo2.png">
+<img class="logo" src="/frontend/img/logo2.png">
 
 <?php if(isset($_GET['error'])): ?>
 <div class="alert alert-danger">
@@ -146,7 +146,7 @@ Credenciales incorrectas para el correo
 
 <div id="apiLoginError" class="alert alert-danger d-none" role="alert"></div>
 
-<form id="formLogin" action="../controllers/AuthController.php?accion=login" method="POST" novalidate>
+<form id="formLogin" action="/auth/login" method="POST" novalidate>
 
 <div class="input-group">
 <span class="input-group-text">
@@ -172,7 +172,7 @@ Credenciales incorrectas para el correo
 
 <hr>
 
-<a href="register.php" class="btn btn-register text-white w-100">
+<a href="/register" class="btn btn-register text-white w-100">
 <i class="bi bi-person-plus"></i> Crear cuenta
 </a>
 
@@ -245,6 +245,6 @@ fetch(new URL('../../../api/login', window.location.href), {
 
 </script>
 
-<script src="../assets/js/api-client.js"></script>
+<script src="/frontend/app/assets/js/api-client.js"></script>
 </body>
 </html>

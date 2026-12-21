@@ -1,5 +1,7 @@
 FROM php:8.4-apache
 
+ENV LOG_CHANNEL=stderr
+
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 RUN apt-get update \

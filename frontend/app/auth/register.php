@@ -9,8 +9,8 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-<link rel="stylesheet" href="../assets/css/responsive.css">
-<link rel="icon" href="../../img/icon.png" type="image/png">
+<link rel="stylesheet" href="/frontend/app/assets/css/responsive.css">
+<link rel="icon" href="/frontend/img/icon.png" type="image/png">
 <script>
 document.addEventListener("contextmenu", function(e){
 e.preventDefault();
@@ -135,9 +135,9 @@ font-size:0.85rem;
 
 <div class="card-body">
 
-<img class="logo" src="../../img/logo2.png">
+<img class="logo" src="/frontend/img/logo2.png">
 
-<form id="formRegister" action="../controllers/AuthController.php?accion=register" method="POST" novalidate>
+<form id="formRegister" action="/auth/register" method="POST" novalidate>
 
 <div class="input-group">
 <span class="input-group-text">
@@ -178,7 +178,7 @@ El correo <b><?= htmlspecialchars($correo) ?></b> ya está registrado.
 </div>
 <?php } ?>
 
-<a href="login.php" class="btn btn-login text-white w-100 mt-2">
+<a href="/login" class="btn btn-login text-white w-100 mt-2">
 <i class="bi bi-arrow-left"></i> Volver al login
 </a>
 
@@ -222,6 +222,6 @@ if(!valido) e.preventDefault();
 
 </script>
 
-<script src="../assets/js/api-client.js"></script>
+<script src="/frontend/app/assets/js/api-client.js"></script>
 </body>
 </html>
