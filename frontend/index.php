@@ -260,6 +260,8 @@ min-height:0;
 }
 
 body.app-shell .offcanvas{
+bottom:0;
+top:56px;
 width:min(85vw, 320px);
 }
 
@@ -300,10 +302,9 @@ aria-label="Abrir menú de navegación">
 
 </nav>
 
-<div class="offcanvas offcanvas-start d-md-none" tabindex="-1" id="menu" aria-labelledby="menuTitulo">
+<div class="offcanvas offcanvas-start d-md-none" tabindex="-1" id="menu" aria-label="Menú principal">
 <div class="offcanvas-header">
 <img class="logo" src="frontend/img/logo1.png" alt="IPS Alma Vida">
-<h5 class="offcanvas-title" id="menuTitulo">Navegación</h5>
 <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar menú"></button>
 </div>
 <div class="offcanvas-body d-flex flex-column p-0">
