@@ -186,8 +186,17 @@ margin:0;
 
 @media (max-width:767px){
 .navbar1{
+background:#EAF4FB !important;
+border-bottom:3px solid #2FBF71;
+box-shadow:0 2px 8px rgba(15,76,129,.16);
 height:56px !important;
 padding:8px 12px;
+}
+
+.navbar1 .btn{
+background:#F0F6FC;
+border-color:#D7E7F5;
+color:#0F4C81;
 }
 
 iframe{
@@ -299,11 +308,11 @@ aria-label="Abrir menú de navegación">
 </div>
 <div class="offcanvas-body d-flex flex-column p-0">
 <div class="menu-links flex-grow-1">
-<a href="frontend/app/views/dashboard/index.php" target="contenido" data-bs-dismiss="offcanvas"><i class="bi bi-speedometer2"></i> Dashboard</a>
-<a href="frontend/app/views/empresas/listar.php" target="contenido" data-bs-dismiss="offcanvas"><i class="bi bi-building"></i> Empresas</a>
-<a href="frontend/app/views/pacientes/listar.php" target="contenido" data-bs-dismiss="offcanvas"><i class="bi bi-person"></i> Pacientes</a>
-<a href="frontend/app/views/citas/listar.php" target="contenido" data-bs-dismiss="offcanvas"><i class="bi bi-clock-history"></i> Citas</a>
-<a href="frontend/app/views/dashboard/calendario.php" target="contenido" data-bs-dismiss="offcanvas"><i class="bi bi-calendar3"></i> Calendario</a>
+<a href="/frontend/app/views/dashboard/index.php" target="contenido"><i class="bi bi-speedometer2"></i> Dashboard</a>
+<a href="/frontend/app/views/empresas/listar.php" target="contenido"><i class="bi bi-building"></i> Empresas</a>
+<a href="/frontend/app/views/pacientes/listar.php" target="contenido"><i class="bi bi-person"></i> Pacientes</a>
+<a href="/frontend/app/views/citas/listar.php" target="contenido"><i class="bi bi-clock-history"></i> Citas</a>
+<a href="/frontend/app/views/dashboard/calendario.php" target="contenido"><i class="bi bi-calendar3"></i> Calendario</a>
 </div>
 <div class="usuario-box">
 <div class="mb-2"><i class="bi bi-person-circle"></i> <b><?= htmlspecialchars($_SESSION['usuario']) ?></b></div>
@@ -377,6 +386,20 @@ src="frontend/app/views/dashboard/index.php">
 
 const links=document.querySelectorAll('.menu-links a');
 const iframe=document.querySelector('iframe[name="contenido"]');
+const mobileMenu=document.getElementById('menu');
+
+mobileMenu.querySelectorAll('.menu-links a').forEach(link=>{
+link.addEventListener('click',event=>{
+event.preventDefault();
+
+const destination=new URL(link.href,window.location.href);
+if(destination.origin !== window.location.origin) return;
+
+ipsLoading.showNavigation();
+iframe.src=destination.href;
+bootstrap.Offcanvas.getOrCreateInstance(mobileMenu).hide();
+});
+});
 
 window.addEventListener('message',event=>{
 if(event.origin !== window.location.origin
