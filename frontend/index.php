@@ -175,17 +175,6 @@ width:100%;
 height:calc(100vh - 14px);
 border:none;
 background:white;
-
-opacity:0;
-transition:opacity 1s ease, transform 1s ease;
-}
-
-iframe.loaded{
-opacity:1;
-}
-
-iframe.salida{
-opacity:0;
 }
 
 .offcanvas .logo{
@@ -223,9 +212,17 @@ z-index:1050;
 }
 
 .mobile-brand{
-color:white;
-font-size:1rem;
-font-weight:600;
+align-items:center;
+display:flex;
+min-width:0;
+}
+
+.mobile-brand img{
+display:block;
+height:40px;
+max-width:min(60vw, 180px);
+object-fit:contain;
+width:auto;
 }
 
 body.app-shell > .container-fluid{
@@ -288,7 +285,9 @@ aria-label="Abrir menú de navegación">
 <i class="bi bi-list"></i>
 
 </button>
-<span class="mobile-brand d-md-none">IPS Alma Vida</span>
+<span class="mobile-brand d-md-none">
+<img src="/frontend/img/logo2.png" alt="IPS Alma Vida">
+</span>
 
 </nav>
 
@@ -402,8 +401,6 @@ ipsLoading.showNavigation();
 iframe.addEventListener('load',()=>{
 if(iframe.contentWindow.location.href === 'about:blank') return;
 
-iframe.classList.remove("salida");
-iframe.classList.add("loaded");
 ipsLoading.hideNavigation();
 
 const src=iframe.contentWindow.location.pathname;
@@ -415,19 +412,6 @@ links.forEach(link=>{
 if(src.endsWith(link.getAttribute('href').replace(/^.*\/app\//,''))){
 link.classList.add('active');
 }
-
-});
-
-});
-
-/* CUANDO DAN CLICK */
-
-links.forEach(link=>{
-
-link.addEventListener("click",()=>{
-
-iframe.classList.remove("loaded");
-iframe.classList.add("salida");
 
 });
 
