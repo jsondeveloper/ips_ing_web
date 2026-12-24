@@ -262,7 +262,7 @@ function cargarFormulario(url){
                 await ipsApi.request(`citas${id ? `/${id}` : ''}`, {
                     method: id ? 'PATCH' : 'POST',
                     body: JSON.stringify({
-                        paciente_id: Number(values.paciente),
+                        paciente_id: values.paciente,
                         tipo_examen: values.examen,
                         fecha_cita: values.fecha
                     })

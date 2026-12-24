@@ -74,7 +74,10 @@ class EmpresaController extends Controller
             'direccion' => [...$optional, 'string', 'max:255'],
             'telefono' => [...$optional, 'string', 'max:20'],
         ]));
-        $empresa->loadCount(['pacientes as cantidad_empleados']);
+        $empresa->setAttribute(
+            'cantidad_empleados',
+            Paciente::where('empresa_id', (string) $empresa->id)->count()
+        );
 
         return new EmpresaResource($empresa);
     }

@@ -1,0 +1,12 @@
+
+Running 7 tests using 1 worker
+
+  ok 1 [desktop] ÔÇ║ desktop.spec.js:13:3 ÔÇ║ Pruebas funcionales de interfaz - escritorio ÔÇ║ TC-UI-01: el login valida campos vac├¡os y muestra error con credenciales incorrectas (4.7s)
+  ok 2 [desktop] ÔÇ║ desktop.spec.js:34:3 ÔÇ║ Pruebas funcionales de interfaz - escritorio ÔÇ║ TC-UI-02: login exitoso, dashboard y navegaci├│n por todos los m├│dulos (11.1s)
+  ok 3 [desktop] ÔÇ║ desktop.spec.js:63:3 ÔÇ║ Pruebas funcionales de interfaz - escritorio ÔÇ║ TC-UI-03: CRUD completo de empresa desde la interfaz con validaci├│n y comunicaci├│n API (16.0s)
+  ok 4 [desktop] ÔÇ║ desktop.spec.js:120:3 ÔÇ║ Pruebas funcionales de interfaz - escritorio ÔÇ║ TC-UI-04: validaci├│n y creaci├│n/eliminaci├│n de paciente desde la interfaz (14.0s)
+  ok 5 [desktop] ÔÇ║ desktop.spec.js:174:3 ÔÇ║ Pruebas funcionales de interfaz - escritorio ÔÇ║ TC-UI-05: cierre de sesi├│n invalida token y redirige al login (7.2s)
+  ok 6 [mobile] ÔÇ║ mobile.spec.js:6:3 ÔÇ║ Pruebas funcionales de interfaz - m├│vil ÔÇ║ TC-MOB-01: login, validaci├│n, dashboard y men├║ offcanvas en viewport m├│vil (10.4s)
+  ok 7 [cloud] ÔÇ║ cloud.spec.js:6:3 ÔÇ║ Verificaci├│n de conectividad con el entorno cloud (Render) ÔÇ║ TC-CLOUD-01: el sitio p├║blico responde y la API autentica contra el entorno desplegado (5.2s)
+
+  7 passed (1.2m)

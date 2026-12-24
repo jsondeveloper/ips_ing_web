@@ -1,0 +1,231 @@
+newman
+
+IPS Alma Vida - Suite QA API REST (Actividad 5)
+
+Ôûí 1. Autenticaci├│n y seguridad
+Ôöö Login exitoso (POST)
+  POST http://127.0.0.1:8080/api/login [200 OK, 435B, 1668ms]
+  ÔêÜ  Login responde 200
+  ÔêÜ  Content-Type es application/json
+  ÔêÜ  Devuelve token bearer
+  ÔêÜ  Devuelve datos del usuario autenticado
+
+Ôöö Login con contrase├▒a incorrecta (POST 401)
+  POST http://127.0.0.1:8080/api/login [401 Unauthorized, 348B, 1395ms]
+  ÔêÜ  Credenciales inv├ílidas responden 401
+  ÔêÜ  Content-Type es application/json
+  ÔêÜ  C├│digo de error UNAUTHENTICATED
+
+Ôöö Login con datos inv├ílidos (POST 400)
+  POST http://127.0.0.1:8080/api/login [400 Bad Request, 468B, 657ms]
+  ÔêÜ  Validaci├│n de login responde 400
+  ÔêÜ  Content-Type es application/json
+  ÔêÜ  C├│digo de error VALIDATION_ERROR
+  ÔêÜ  Detalla errores de email y password
+
+Ôöö Recurso protegido sin token (GET 401)
+  GET http://127.0.0.1:8080/api/empresas [401 Unauthorized, 309B, 513ms]
+  ÔêÜ  Petici├│n sin token responde 401
+  ÔêÜ  Content-Type es application/json
+  ÔêÜ  C├│digo de error UNAUTHENTICATED
+
+Ôöö Recurso protegido con token inv├ílido (GET 401)
+  GET http://127.0.0.1:8080/api/empresas [401 Unauthorized, 309B, 649ms]
+  ÔêÜ  Token inv├ílido responde 401
+  ÔêÜ  Content-Type es application/json
+  ÔêÜ  C├│digo de error UNAUTHENTICATED
+
+Ôöö M├®todo no permitido (DELETE /api/empresas 405)
+  DELETE http://127.0.0.1:8080/api/empresas [405 Method Not Allowed, 366B, 516ms]
+  ÔêÜ  M├®todo no soportado responde 405
+  ÔêÜ  Content-Type es application/json
+  ÔêÜ  C├│digo de error METHOD_NOT_ALLOWED
+
+Ôûí 2. Empresas
+Ôöö Crear empresa (POST 201)
+  POST http://127.0.0.1:8080/api/empresas [201 Created, 378B, 783ms]
+  ÔêÜ  Empresa creada con 201
+  ÔêÜ  Content-Type es application/json
+  ÔêÜ  Guarda id y valores creados
+
+Ôöö Listar empresas (GET 200)
+  GET http://127.0.0.1:8080/api/empresas [200 OK, 2.33kB, 671ms]
+  ÔêÜ  Listado responde 200
+  ÔêÜ  Content-Type es application/json
+  ÔêÜ  Incluye la empresa creada
+
+Ôöö Consultar empresa por id (GET 200)
+  GET http://127.0.0.1:8080/api/empresas/6b2c7a53da3533357a0014e2 [200 OK, 373B, 699ms]
+  ÔêÜ  Detalle responde 200
+  ÔêÜ  Content-Type es application/json
+  ÔêÜ  Devuelve la empresa solicitada
+
+Ôöö Actualizar empresa parcialmente (PATCH 200)
+  PATCH http://127.0.0.1:8080/api/empresas/6b2c7a53da3533357a0014e2 [200 OK, 373B, 771ms]
+  ÔêÜ  PATCH responde 200
+  ÔêÜ  Content-Type es application/json
+  ÔêÜ  Actualiza tel├®fono y conserva nombre
+
+Ôöö Reemplazar empresa (PUT 200)
+  PUT http://127.0.0.1:8080/api/empresas/6b2c7a53da3533357a0014e2 [200 OK, 389B, 772ms]
+  ÔêÜ  PUT responde 200
+  ÔêÜ  Content-Type es application/json
+  ÔêÜ  Reemplaza los campos enviados
+
+Ôöö Crear empresa con datos inv├ílidos (POST 400)
+  POST http://127.0.0.1:8080/api/empresas [400 Bad Request, 356B, 804ms]
+  ÔêÜ  Empresa inv├ílida responde 400
+  ÔêÜ  Content-Type es application/json
+  ÔêÜ  C├│digo de error VALIDATION_ERROR
+  ÔêÜ  Detalla el campo nombre
+
+Ôöö Crear empresa con NIT duplicado (POST 409)
+  POST http://127.0.0.1:8080/api/empresas [409 Conflict, 321B, 943ms]
+  ÔêÜ  NIT duplicado responde 409
+  ÔêÜ  Content-Type es application/json
+  ÔêÜ  C├│digo de error DATA_CONFLICT
+
+Ôûí 3. Pacientes
+Ôöö Crear paciente asociado a empresa (POST 201)
+  POST http://127.0.0.1:8080/api/pacientes [201 Created, 638B, 900ms]
+  ÔêÜ  Paciente creado con 201
+  ÔêÜ  Content-Type es application/json
+  ÔêÜ  Guarda id y relaci├│n con empresa
+
+Ôöö Crear paciente con empresa inexistente (POST 400)
+  POST http://127.0.0.1:8080/api/pacientes [400 Bad Request, 365B, 836ms]
+  ÔêÜ  Empresa inexistente responde 400
+  ÔêÜ  Content-Type es application/json
+  ÔêÜ  C├│digo de error VALIDATION_ERROR
+  ÔêÜ  Detalla el campo empresa_id
+
+Ôöö Crear paciente con documento duplicado (POST 400)
+  POST http://127.0.0.1:8080/api/pacientes [400 Bad Request, 381B, 793ms]
+  ÔêÜ  Documento duplicado responde 400
+  ÔêÜ  Content-Type es application/json
+  ÔêÜ  C├│digo de error VALIDATION_ERROR
+  ÔêÜ  Detalla el campo numero_documento
+
+Ôöö Listar pacientes (GET 200)
+  GET http://127.0.0.1:8080/api/pacientes [200 OK, 26.14kB, 770ms]
+  ÔêÜ  Listado responde 200
+  ÔêÜ  Content-Type es application/json
+  ÔêÜ  Incluye el paciente creado con su empresa
+
+Ôöö Consultar paciente por id (GET 200)
+  GET http://127.0.0.1:8080/api/pacientes/6b2c7a59da3533357a0014e4 [200 OK, 633B, 677ms]
+  ÔêÜ  Detalle responde 200
+  ÔêÜ  Content-Type es application/json
+  ÔêÜ  Devuelve el paciente solicitado
+
+Ôöö Actualizar paciente parcialmente (PATCH 200)
+  PATCH http://127.0.0.1:8080/api/pacientes/6b2c7a59da3533357a0014e4 [200 OK, 638B, 765ms]
+  ÔêÜ  PATCH responde 200
+  ÔêÜ  Content-Type es application/json
+  ÔêÜ  Persiste los cambios y conserva el resto
+
+Ôöö Consultar paciente inexistente (GET 404)
+  GET http://127.0.0.1:8080/api/pacientes/507f1f77bcf86cd799439011 [404 Not Found, 328B, 794ms]
+  ÔêÜ  Recurso inexistente responde 404
+  ÔêÜ  Content-Type es application/json
+  ÔêÜ  C├│digo de error NOT_FOUND
+
+Ôûí 4. Citas
+Ôöö Crear cita (POST 201)
+  POST http://127.0.0.1:8080/api/citas [201 Created, 441B, 870ms]
+  ÔêÜ  Cita creada con 201
+  ÔêÜ  Content-Type es application/json
+  ÔêÜ  Guarda id y datos relacionados
+
+Ôöö Crear cita con paciente inexistente (POST 400)
+  POST http://127.0.0.1:8080/api/citas [400 Bad Request, 367B, 710ms]
+  ÔêÜ  Paciente inexistente responde 400
+  ÔêÜ  Content-Type es application/json
+  ÔêÜ  C├│digo de error VALIDATION_ERROR
+  ÔêÜ  Detalla el campo paciente_id
+
+Ôöö Crear cita con fecha inv├ílida (POST 400)
+  POST http://127.0.0.1:8080/api/citas [400 Bad Request, 373B, 732ms]
+  ÔêÜ  Fecha inv├ílida responde 400
+  ÔêÜ  Content-Type es application/json
+  ÔêÜ  C├│digo de error VALIDATION_ERROR
+  ÔêÜ  Detalla el campo fecha_cita
+
+Ôöö Listar citas (GET 200)
+  GET http://127.0.0.1:8080/api/citas [200 OK, 16kB, 712ms]
+  ÔêÜ  Listado responde 200
+  ÔêÜ  Content-Type es application/json
+  ÔêÜ  Incluye la cita creada
+
+Ôöö Consultar cita por id (GET 200)
+  GET http://127.0.0.1:8080/api/citas/6b2c7a60da3533357a0014e5 [200 OK, 436B, 768ms]
+  ÔêÜ  Detalle responde 200
+  ÔêÜ  Content-Type es application/json
+  ÔêÜ  Devuelve la cita solicitada
+
+Ôöö Reemplazar cita (PUT 200)
+  PUT http://127.0.0.1:8080/api/citas/6b2c7a60da3533357a0014e5 [200 OK, 435B, 726ms]
+  ÔêÜ  PUT responde 200
+  ÔêÜ  Content-Type es application/json
+  ÔêÜ  Reemplaza tipo de examen y fecha
+
+Ôöö Actualizar cita parcialmente (PATCH 200)
+  PATCH http://127.0.0.1:8080/api/citas/6b2c7a60da3533357a0014e5 [200 OK, 441B, 784ms]
+  ÔêÜ  PATCH responde 200
+  ÔêÜ  Content-Type es application/json
+  ÔêÜ  Actualiza solo el tipo de examen
+
+Ôöö Eliminar cita (DELETE 204)
+  DELETE http://127.0.0.1:8080/api/citas/6b2c7a60da3533357a0014e5 [204 No Content, 179B, 860ms]
+  ÔêÜ  Cita eliminada con 204
+
+Ôöö Consultar cita eliminada (GET 404)
+  GET http://127.0.0.1:8080/api/citas/6b2c7a60da3533357a0014e5 [404 Not Found, 324B, 698ms]
+  ÔêÜ  Cita eliminada responde 404
+  ÔêÜ  Content-Type es application/json
+  ÔêÜ  C├│digo de error NOT_FOUND
+
+Ôûí 5. Limpieza y cierre de sesi├│n
+Ôöö Eliminar paciente de prueba (DELETE 204)
+  DELETE http://127.0.0.1:8080/api/pacientes/6b2c7a59da3533357a0014e4 [204 No Content, 179B, 707ms]
+  ÔêÜ  Paciente eliminado con 204
+
+Ôöö Confirmar paciente eliminado (GET 404)
+  GET http://127.0.0.1:8080/api/pacientes/6b2c7a59da3533357a0014e4 [404 Not Found, 328B, 697ms]
+  ÔêÜ  Paciente eliminado responde 404
+  ÔêÜ  Content-Type es application/json
+  ÔêÜ  C├│digo de error NOT_FOUND
+
+Ôöö Eliminar empresa de prueba (DELETE 204)
+  DELETE http://127.0.0.1:8080/api/empresas/6b2c7a53da3533357a0014e2 [204 No Content, 179B, 685ms]
+  ÔêÜ  Empresa eliminada con 204
+
+Ôöö Cerrar sesi├│n y revocar token (POST 204)
+  POST http://127.0.0.1:8080/api/logout [204 No Content, 179B, 692ms]
+  ÔêÜ  Logout responde 204
+
+Ôöö Token revocado ya no autoriza (GET 401)
+  GET http://127.0.0.1:8080/api/empresas [401 Unauthorized, 309B, 660ms]
+  ÔêÜ  Token revocado responde 401
+  ÔêÜ  Content-Type es application/json
+  ÔêÜ  C├│digo de error UNAUTHENTICATED
+
+ÔöîÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö¼ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö¼ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÉ
+Ôöé                         Ôöé            executed Ôöé              failed Ôöé
+Ôö£ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöñ
+Ôöé              iterations Ôöé                   1 Ôöé                   0 Ôöé
+Ôö£ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöñ
+Ôöé                requests Ôöé                  34 Ôöé                   0 Ôöé
+Ôö£ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöñ
+Ôöé            test-scripts Ôöé                  34 Ôöé                   0 Ôöé
+Ôö£ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöñ
+Ôöé      prerequest-scripts Ôöé                   1 Ôöé                   0 Ôöé
+Ôö£ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöñ
+Ôöé              assertions Ôöé                 101 Ôöé                   0 Ôöé
+Ôö£ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö┤ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö┤ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöñ
+Ôöé total run duration: 29.5s                                           Ôöé
+Ôö£ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöñ
+Ôöé total data received: 48.95kB (approx)                               Ôöé
+Ôö£ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöñ
+Ôöé average response time: 784ms [min: 513ms, max: 1668ms, s.d.: 209ms] Ôöé
+ÔööÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÿ

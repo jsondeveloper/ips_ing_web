@@ -197,7 +197,7 @@ function cargarFormulario(url){
                 nombre_completo: values.nombre,
                 tipo_documento: values.tipo_documento,
                 numero_documento: values.documento,
-                empresa_id: values.empresa_id ? Number(values.empresa_id) : null,
+                empresa_id: values.empresa_id || null,
                 direccion: values.direccion,
                 telefono: values.telefono,
                 celular: values.celular,
