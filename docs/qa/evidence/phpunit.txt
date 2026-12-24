@@ -1,0 +1,38 @@
+PHPUnit 12.5.50 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.29
+Configuration: C:\Users\pc\Downloads\ips_ing_web-main\ips_ing_web-main\backend\phpunit.xml
+
+Time: 00:10.785, Memory: 60.00 MB
+
+Api (Tests\Feature\Api)
+ Ô£ö Api rejects requests without a bearer token
+ Ô£ö Login issues a sanctum token and rejects bad credentials
+ Ô£ö Login accepts php registration hashes from the usuarios collection
+ Ô£ö Authenticated user can manage related records
+ Ô£ö Validation and missing resources return expected errors
+
+Api Qa (Tests\Feature\ApiQa)
+ Ô£ö All protected endpoints require authentication
+ Ô£ö Invalid bearer token is rejected
+ Ô£ö Api errors are json even without accept header
+ Ô£ö Login validation errors return structured 400
+ Ô£ö Empresa full crud and patient count
+ Ô£ö Paciente crud and validation rules
+ Ô£ö Cita crud validation and cascade delete
+ Ô£ö Missing resources return 404 with error code
+ Ô£ö Unsupported http methods return 405
+ Ô£ö Duplicate empresa nit returns controlled conflict
+ Ô£ö Logout revokes only the current token
+ Ô£ö Expediente y relaciones mantienen integridad en eliminacion
+
+Calendar Demo Seeder (Tests\Feature\CalendarDemoSeeder)
+ Ô£ö Calendar seeder creates months of appointments idempotently
+
+Example (Tests\Feature\Example)
+ Ô£ö The application returns a successful response
+
+Example (Tests\Unit\Example)
+ Ô£ö That true is true
+
+OK (20 tests, 258 assertions)

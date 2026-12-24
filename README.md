@@ -112,3 +112,7 @@ docker compose exec web sh -c "cd backend && php artisan test"
 Las pruebas usan la base Atlas separada `ips_almavida_testing` y limpian sus colecciones. El usuario de Atlas necesita permiso `readWrite` sobre esa base. Nunca apuntes las pruebas a la base de producción.
 
 No subas `.env`, URI, contraseñas ni claves a GitHub. El archivo `.env` local está excluido por `.gitignore`; usa Render Environment para los secretos del despliegue.
+
+## Actividad 5 — QA y validación
+
+La entrega de la Actividad 5 está documentada en [`docs/QA_ACTIVITY5.md`](docs/QA_ACTIVITY5.md). Incluye la colección Postman/Newman (`tests/postman/`), las pruebas automatizadas PHPUnit (`backend/tests/Feature/ApiQaTest.php`), la suite funcional Playwright para escritorio, móvil y conectividad cloud (`tests/e2e/`) y las evidencias de ejecución en `docs/qa/evidence/`.

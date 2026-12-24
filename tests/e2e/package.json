@@ -1,0 +1,16 @@
+{
+  "name": "ips-alma-vida-e2e-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Suite de pruebas funcionales UI y conectividad cloud (Actividad 5 - ACA Ingeniería Web)",
+  "scripts": {
+    "test": "playwright test",
+    "test:desktop": "playwright test --project=desktop",
+    "test:mobile": "playwright test --project=mobile",
+    "test:cloud": "playwright test --project=cloud",
+    "report": "playwright show-report ../../docs/qa/evidence/playwright-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}
