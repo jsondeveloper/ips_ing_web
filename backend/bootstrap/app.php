@@ -22,6 +22,16 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectGuestsTo(
             fn (Request $request) => $request->is('api/*') ? null : '/login',
         );
+
+        // Detrás de un proxy que termina TLS (Cloud Run), TRUSTED_PROXIES="*" hace que el límite de
+        // intentos de login use la IP real de cada cliente y no la del proxy. Sin la variable no se
+        // confía en cabeceras reenviadas. Debe ser una variable de entorno: .env aún no se ha leído.
+        if ($proxies = env('TRUSTED_PROXIES')) {
+            $middleware->trustProxies(
+                at: $proxies,
+                headers: Request::HEADER_X_FORWARDED_FOR | Request::HEADER_X_FORWARDED_PROTO,
+            );
+        }
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

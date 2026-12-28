@@ -13,3 +13,11 @@ docs
 *.log
 **/node_modules
 frontend/dist
+**/.env
+.idea
+deploy
+backend/bootstrap/cache/*.php
+backend/storage/framework/cache/data
+backend/storage/framework/sessions/*
+!backend/storage/framework/sessions/.gitignore
+backend/storage/framework/views/*.php
