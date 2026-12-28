@@ -2,7 +2,7 @@
 
 **Asignatura:** Ingeniería Web  
 **Docente:** Pedro Daniel Ospina Arias  
-**Producto:** Suite de validación para el sitio web full-stack **IPS Alma Vida** (frontend PHP + API REST Laravel 13 + MongoDB Atlas)  
+**Producto:** Suite de validación para el sitio web full-stack **IPS Alma Vida** (frontend React + API REST Laravel 13 + MongoDB Atlas)  
 **Actividad:** ACA — Actividad de Conocimiento Aplicado 5 (pruebas API, unitarias/integración, funcionales UI, responsividad y conectividad cloud)  
 **Responsable de esta entrega:** _[Escribir aquí el nombre del estudiante]_
 
@@ -158,24 +158,32 @@ La cuenta se creó a través del flujo de registro (`/register` / `POST /auth/re
 
 ### 3.3 Pruebas funcionales de interfaz y responsividad — Playwright
 
-**Ubicación de la suite:** [`tests/e2e/`](../tests/e2e) (`desktop.spec.js`, `mobile.spec.js`, `cloud.spec.js`, `playwright.config.js`).  
-**Resultado:** 7 pruebas aprobadas, 0 fallos (1.2 min), en Chromium con viewport escritorio `1366×900` y móvil Pixel 5 (`393×851`).
+**Ubicación de la suite:** [`tests/e2e/`](../tests/e2e) (`desktop.spec.js`, `mobile.spec.js`, `tablet.spec.js`, `cloud.spec.js`, `playwright.config.js`).  
+**Resultado con la interfaz React (28/12/2026):** 9 pruebas de escritorio, móvil y tablet aprobadas, 0 fallos, en Chromium sobre Apache 2.4 y MongoDB locales. `TC-CLOUD-01` debe ejecutarse después de desplegar en Render.
+
+| ID | Prueba | Viewport | Flujo validado |
+|---|---|---|---|
+| TC-UI-01 | Login: validación y credenciales incorrectas | Escritorio | Campos vacíos marcan `.is-invalid`; credenciales erróneas muestran “Las credenciales no son válidas.” |
+| TC-UI-02 | Login, dashboard y navegación | Escritorio | 4 contadores y gráficas; Empresas, Pacientes, Citas y Calendario; recargar conserva sesión y vista |
+| TC-UI-03 | CRUD de empresa | Escritorio | Validación, creación, edición (PATCH) y eliminación con confirmación |
+| TC-UI-04 | Paciente | Escritorio | Formatos inválidos, edad calculada, creación y eliminación |
+| TC-UI-05 | Cierre de sesión | Escritorio | El token queda revocado y las rutas protegidas vuelven a `/login` |
+| TC-UI-06 | Citas | Escritorio | Horas ocupadas deshabilitadas, creación, reprogramación y eliminación |
+| TC-UI-07 | Registro | Escritorio | Cuenta nueva y rechazo del correo repetido |
+| TC-MOB-01 | Navegación móvil | Móvil (Pixel 5) | Sin desbordamiento horizontal; menú desplegable con 5 opciones |
+| TC-TAB-01 | Módulos en tablet | Tablet (820×1180) | Los cinco módulos sin desplazamiento horizontal |
+
+### 3.4 Pruebas unitarias y de componentes del frontend — Vitest
+
+**Resultado:** 16 pruebas aprobadas. Cubren fechas y edad, indicadores del dashboard, cliente de la API (token, errores y sesión vencida), inicio de sesión, formulario de paciente y formulario de cita. Se ejecutan con `npm test` en `frontend/`.
+
+### 3.5 Prueba cloud
 
 | ID | Prueba | Viewport | Flujo validado | Resultado | Capturas |
 |---|---|---|---|---|---|
-| TC-UI-01 | Login: validación y credenciales incorrectas | Escritorio | Campos vacíos marcan `.is-invalid` y muestran feedback; credenciales erróneas muestran “Las credenciales no son válidas.” | PASS | [01](qa/evidence/screenshots/01-login-desktop.png), [02](qa/evidence/screenshots/02-login-error-credenciales-desktop.png) |
-| TC-UI-02 | Login exitoso, dashboard y navegación por módulos | Escritorio | Autenticación de sesión + token; dashboard con 4 contadores y gráficas; navegación a Empresas, Pacientes, Citas y Calendario vía iframe | PASS | [03](qa/evidence/screenshots/03-dashboard-desktop.png), [04](qa/evidence/screenshots/04-empresas-listado-desktop.png), [05](qa/evidence/screenshots/05-pacientes-listado-desktop.png), [06](qa/evidence/screenshots/06-citas-listado-desktop.png), [07](qa/evidence/screenshots/07-calendario-desktop.png) |
-| TC-UI-03 | CRUD de empresa desde la interfaz | Escritorio | Validación de formulario vacío; crear empresa vía API; editar teléfono (PATCH); eliminar empresa (DELETE) con confirmación; sin errores de API | PASS | [08](qa/evidence/screenshots/08-empresa-validacion-formulario.png), [09](qa/evidence/screenshots/09-empresa-creada-desktop.png), [10](qa/evidence/screenshots/10-empresa-eliminada-desktop.png) |
-| TC-UI-04 | Validación y creación/eliminación de paciente | Escritorio | Formulario vacío y documento no numérico inválidos; creación de paciente con empresa asociada vía API; edad calculada al elegir fecha; eliminación desde la tabla | PASS | [11](qa/evidence/screenshots/11-paciente-validacion-formulario.png), [12](qa/evidence/screenshots/12-paciente-creado-desktop.png) |
-| TC-UI-05 | Cierre de sesión | Escritorio | Logout revoca token, limpia `sessionStorage.apiToken` y redirige a `/login` | PASS | [13](qa/evidence/screenshots/13-logout-redirige-login-desktop.png) |
-| TC-MOB-01 | Login y navegación móvil con menú offcanvas | Móvil (Pixel 5) | Sin desbordamiento horizontal; validación de login en móvil; dashboard adaptable; barra lateral oculta y menú offcanvas con 5 opciones; navegación a Empresas | PASS | [14](qa/evidence/screenshots/14-login-movil.png), [15](qa/evidence/screenshots/15-dashboard-movil.png), [16](qa/evidence/screenshots/16-menu-offcanvas-movil.png), [17](qa/evidence/screenshots/17-empresas-movil.png) |
 | TC-CLOUD-01 | Conectividad con Render | Escritorio + API | `/login` público responde 200; login API en cloud devuelve token; `GET /api/empresas` autenticado responde 200; `GET /api/pacientes` sin token responde 401 | PASS | [18](qa/evidence/screenshots/18-cloud-render-login.png) |
 
-**Evidencias Playwright:**
-
-- Reporte HTML: [playwright-report/index.html](qa/evidence/playwright-report/index.html)
-- Log de ejecución: [playwright-run.txt](qa/evidence/playwright-run.txt)
-- Capturas: carpeta [screenshots](qa/evidence/screenshots)
+**Evidencias Playwright:** `npm test` en `tests/e2e/` regenera el reporte y las capturas en `docs/qa/evidence/`. Las capturas 01–18 guardadas en el repositorio corresponden a la versión anterior de la interfaz hasta que se vuelva a ejecutar la suite.
 
 ---
 
@@ -190,7 +198,7 @@ La cuenta se creó a través del flujo de registro (`/register` / `POST /auth/re
 
 ### Observaciones abiertas (recomendaciones para siguientes iteraciones)
 
-- Los controladores PHP heredados (`frontend/app/controllers/PacienteController.php`, `EmpresaController.php`, `CitaController.php`, `AuthController.php`) aún no aplican autenticación de sesión, CSRF ni rate limiting en todas sus acciones. Aunque los formularios modales ya usan la API Laravel, se recomienda proteger estos endpoints o retirarlos cuando la migración a la API esté completa.
+- Los controladores y vistas PHP del frontend se retiraron al migrar la interfaz a React; toda la autorización se aplica en la API.
 - El despliegue de Render validado corresponde a la versión ya publicada. Las correcciones DEF-01, DEF-02 y DEF-04 deben incluirse en un commit/push y redesplegarse en Render para que la nube las refleje.
 - Las pruebas usan cuentas y datos ficticios de QA. No incluir credenciales reales de MongoDB Atlas ni claves `APP_KEY` en el repositorio.
 
@@ -223,6 +231,8 @@ $env:MONGODB_URI="mongodb://127.0.0.1:27017"; $env:MONGODB_DATABASE="ips_almavid
 $env:SESSION_DRIVER="file"; $env:CACHE_STORE="file"; $env:QUEUE_CONNECTION="sync"
 php -S 127.0.0.1:8080 -t . tests/e2e/router.php
 ```
+
+Antes de usar ese router, compila la interfaz: `cd frontend; npm ci; npm run build`.
 
 Crear el usuario de prueba una sola vez desde `/register` (o reutilizar `qa.aca.2026@example.com` / `QaAca2026!` si ya existe en la base).
 
@@ -263,7 +273,7 @@ Con Docker Compose:
 docker compose exec web sh -c "cd backend && php artisan test"
 ```
 
-Las pruebas usan `MONGODB_DATABASE=ips_almavida_testing` (configurado en `phpunit.xml`) y limpian sus colecciones; nunca apuntar la suite a la base de producción.
+Las pruebas se ejecutan contra el MongoDB indicado en `MONGODB_TEST_URI` (el servicio `mongo-test` de Docker Compose, o `127.0.0.1:27017` sin Docker), usan la base `ips_almavida_testing` y limpian sus colecciones. No se conectan a Atlas.
 
 ### 5.4 Playwright (UI y móvil)
 
@@ -277,7 +287,7 @@ npm test
 npm run report
 ```
 
-Proyectos disponibles: `npm run test:desktop`, `npm run test:mobile`, `npm run test:cloud`.
+Proyectos disponibles: `npm run test:desktop`, `npm run test:mobile`, `npm run test:tablet`, `npm run test:cloud`.
 
 ---
 

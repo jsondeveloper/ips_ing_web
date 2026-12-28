@@ -6,23 +6,12 @@ use App\Models\Cita;
 use App\Models\Empresa;
 use App\Models\Paciente;
 use App\Models\User;
-use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\Hash;
-use RecursiveDirectoryIterator;
-use RecursiveIteratorIterator;
 use Tests\TestCase;
 
 /** Endpoints que permiten al frontend trabajar sin acceder a MongoDB. */
 class FrontendDecouplingTest extends TestCase
 {
-    protected function setUp(): void
-    {
-        parent::setUp();
-
-        // En Docker la caché es persistente: el límite de intentos haría fallar ejecuciones seguidas.
-        $this->withoutMiddleware(ThrottleRequests::class);
-    }
-
     public function test_register_creates_a_user_who_can_log_in(): void
     {
         $account = ['nombre' => 'Ana Pérez', 'email' => 'ana@example.test', 'password' => 'secreta123'];
@@ -95,37 +84,6 @@ class FrontendDecouplingTest extends TestCase
         $this->assertNotNull(Empresa::create(['nombre' => 'Empresa QA'])->creado_en);
         $this->assertNotNull(Paciente::create(['nombre_completo' => 'Paciente QA'])->creado_en);
         $this->assertNotNull($this->cita('Sangre', '2027-03-10 09:00:00')->creado_en);
-    }
-
-    public function test_the_frontend_does_not_access_the_database(): void
-    {
-        $files = new RecursiveIteratorIterator(
-            new RecursiveDirectoryIterator(base_path('../frontend'), RecursiveDirectoryIterator::SKIP_DOTS)
-        );
-
-        foreach ($files as $file) {
-            if ($file->getExtension() !== 'php') {
-                continue;
-            }
-
-            $this->assertDoesNotMatchRegularExpression(
-                '/MongoDB\\\\|MONGODB_|vendor\/autoload|config\/database/',
-                file_get_contents($file->getPathname()),
-                $file->getPathname().' accede a la capa de datos; debe usar ApiClient.'
-            );
-        }
-    }
-
-    public function test_frontend_client_reports_an_unreachable_api(): void
-    {
-        require_once base_path('../frontend/app/services/ApiClient.php');
-
-        try {
-            (new \ApiClient(null, 'http://127.0.0.1:1/api'))->get('empresas');
-            $this->fail('Se esperaba ApiException.');
-        } catch (\ApiException $error) {
-            $this->assertSame(502, $error->status);
-        }
     }
 
     private function tokenFor(string $email): string

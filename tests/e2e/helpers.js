@@ -16,21 +16,8 @@ async function takeScreenshot(page, name, options = {}) {
   });
 }
 
-async function waitForContentFrame(page, expectedPath) {
-  await expect
-    .poll(
-      () => {
-        const frame = page.frame({ name: 'contenido' });
-        return frame ? frame.url() : '';
-      },
-      { timeout: 30_000 },
-    )
-    .toContain(expectedPath);
-
-  const frame = page.frame({ name: 'contenido' });
-  if (!frame) throw new Error('No se encontró el iframe de contenido');
+async function waitUntilIdle(page) {
   await expect(page.locator('#ipsLoadingOverlay')).not.toHaveClass(/is-visible/, { timeout: 20_000 });
-  return frame;
 }
 
 async function loginUI(page, credentials = {}) {
@@ -42,20 +29,28 @@ async function loginUI(page, credentials = {}) {
   await page.fill('input[name="email"]', email);
   await page.fill('input[name="password"]', password);
   await Promise.all([
-    page.waitForURL((url) => url.pathname === '/' || url.pathname === '', { timeout: 30_000 }),
+    page.waitForURL((url) => url.pathname === '/', { timeout: 30_000 }),
     page.click('button[type="submit"]'),
   ]);
 
-  const frame = await waitForContentFrame(page, '/frontend/app/views/dashboard/index.php');
-  await expect(frame.locator('.card-counter').first()).toBeVisible({ timeout: 30_000 });
-  await expect(page.locator('#ipsLoadingOverlay')).not.toHaveClass(/is-visible/, { timeout: 20_000 });
-  return frame;
+  await expect(page.locator('.card-counter').first()).toBeVisible({ timeout: 30_000 });
+  await waitUntilIdle(page);
 }
 
 async function navigateDesktop(page, label, expectedPath) {
   await page.locator('.sidebar .menu-links a', { hasText: label }).click();
-  return waitForContentFrame(page, expectedPath);
+  await page.waitForURL((url) => url.pathname === expectedPath);
+  await waitUntilIdle(page);
 }
+
+const hasHorizontalOverflow = (page) =>
+  page.evaluate(() => {
+    const content = document.querySelector('.app-content');
+    return (
+      document.documentElement.scrollWidth > window.innerWidth + 1 ||
+      (!!content && content.scrollWidth > content.clientWidth + 1)
+    );
+  });
 
 module.exports = {
   EMAIL,
@@ -63,7 +58,8 @@ module.exports = {
   CLOUD_URL,
   screenshotsDir,
   takeScreenshot,
-  waitForContentFrame,
+  waitUntilIdle,
   loginUI,
   navigateDesktop,
+  hasHorizontalOverflow,
 };

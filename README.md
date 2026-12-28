@@ -1,6 +1,6 @@
 # IPS Alma Vida
 
-Sistema web para gestionar empresas, pacientes y citas médicas. Incluye una interfaz PHP/Bootstrap, una API REST Laravel 13 protegida con Sanctum y MongoDB Atlas como base de datos.
+Sistema web para gestionar empresas, pacientes y citas médicas. Incluye una interfaz React (SPA) con Bootstrap, una API REST Laravel 13 protegida con Sanctum y MongoDB Atlas como base de datos.
 
 ## Funcionalidades
 
@@ -11,28 +11,43 @@ Sistema web para gestionar empresas, pacientes y citas médicas. Incluye una int
 - Interfaz adaptable a escritorio y dispositivos móviles.
 - API autenticada con tokens Bearer de Sanctum.
 
-Después de iniciar sesión, las vistas se cargan dentro del área principal de la aplicación. La URL del dashboard permanece en la raíz (`/`). Las páginas de autenticación usan `/login` y `/register`; las rutas internas PHP redirigen a esas rutas limpias.
+La interfaz es una aplicación de una sola página: las rutas `/`, `/empresas`, `/pacientes`, `/citas`, `/calendario`, `/login` y `/register` las resuelve React Router, y todos los datos se obtienen de la API REST.
 
 ## Arquitectura
 
 ```text
-Navegador
-   |
+Navegador  (React)
+   |  HTTP + JSON, token Bearer
    v
 Apache/PHP en Docker o Render
-   |-- frontend/   Interfaz PHP y Bootstrap
-   |-- api/        Puente hacia la API Laravel
-   |-- backend/    API Laravel 13, Sanctum y MongoDB Laravel
+   |-- frontend/dist   Interfaz React compilada (archivos estáticos)
+   |-- api/            Puente hacia la API Laravel
+   |-- backend/        API Laravel 13, Sanctum y MongoDB Laravel (sin acceso público directo)
    |
    v
 MongoDB Atlas
 ```
 
-- `frontend/`: capa de presentación. Obtiene y modifica datos únicamente a través de la API REST (`app/services/ApiClient.php` en el servidor y `app/assets/js/api-client.js` en el navegador); no accede a MongoDB.
+- `frontend/`: capa de presentación (React 19, Vite, React Router, React Bootstrap, Chart.js y FullCalendar). No accede a MongoDB.
 - `backend/`: API Laravel, autenticación Sanctum, modelos y seeders.
 - `api/`: puente público `/api` que envía las solicitudes a Laravel y conserva el encabezado `Authorization`.
 - Solo la API se conecta a la base configurada con `MONGODB_URI` y `MONGODB_DATABASE`.
-- El frontend llama a la API en `API_BASE_URL` (por defecto `http://127.0.0.1/api`, el Apache del mismo contenedor). Solo hay que definirla si la API se publica en otro lugar.
+
+### Estructura del frontend
+
+```text
+frontend/src/
+├── features/       Un módulo por carpeta: auth, layout, dashboard, empresas, pacientes, citas, calendario
+├── shared/
+│   ├── api/        Cliente HTTP, recursos REST, token e indicador de carga
+│   ├── components/ Tabla, formulario, modal, barra de herramientas, alertas
+│   ├── hooks/      Carga de datos, CRUD, formularios
+│   └── utils/      Fechas, validaciones, búsqueda y tipos de examen
+├── styles/
+└── test/
+```
+
+El token se guarda en `sessionStorage`, por lo que cada pestaña nueva pide iniciar sesión.
 
 Endpoints principales de la API:
 
@@ -105,6 +120,23 @@ Render despliega automáticamente al subir cambios a la rama configurada si **Au
 
 ## Desarrollo y pruebas
 
+### Interfaz React
+
+Requiere Node.js 20.19 o superior (o 22.12 o superior). Con la API en marcha (`docker compose up -d`):
+
+```powershell
+cd frontend
+npm ci
+npm run dev     # http://localhost:5173, reenvía /api a http://127.0.0.1:8080
+npm test        # pruebas unitarias y de componentes (Vitest)
+npm run lint
+npm run build   # genera frontend/dist
+```
+
+Si la API está en otra dirección, copia `frontend/.env.example` como `frontend/.env` y cambia `VITE_API_PROXY`. Docker y Render compilan la interfaz automáticamente.
+
+### API
+
 Para desarrollo sin Docker se necesita PHP 8.4 o superior, la extensión de MongoDB, Composer y Apache con `mod_rewrite`. La API está en `backend/`; configura sus variables de entorno antes de ejecutar Composer y Artisan.
 
 Ejecuta la suite desde Docker:
@@ -113,7 +145,7 @@ Ejecuta la suite desde Docker:
 docker compose exec web sh -c "cd backend && php artisan test"
 ```
 
-Las pruebas usan la base Atlas separada `ips_almavida_testing` y limpian sus colecciones. El usuario de Atlas necesita permiso `readWrite` sobre esa base. Nunca apuntes las pruebas a la base de producción.
+Las pruebas no usan Atlas. Docker Compose levanta el servicio `mongo-test`, un MongoDB desechable en memoria, y la suite usa en él la base `ips_almavida_testing`, cuyas colecciones limpia antes de cada prueba. Sin Docker, inicia un MongoDB en `127.0.0.1:27017` o define `MONGODB_TEST_URI`. Nunca apuntes esa variable a una base con datos que quieras conservar.
 
 No subas `.env`, URI, contraseñas ni claves a GitHub. El archivo `.env` local está excluido por `.gitignore`; usa Render Environment para los secretos del despliegue.
 

@@ -2,3 +2,6 @@
 /vendor/
 /.phpunit.cache/
 *.log
+
+node_modules/
+dist/

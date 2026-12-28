@@ -18,5 +18,20 @@ services:
       SESSION_DRIVER: file
       CACHE_STORE: file
       QUEUE_CONNECTION: sync
-      API_BASE_URL: ${API_BASE_URL:-http://127.0.0.1/api}
+      MONGODB_TEST_URI: mongodb://mongo-test:27017
+    depends_on:
+      mongo-test:
+        condition: service_healthy
     command: sh -c "php backend/artisan db:seed || echo 'MongoDB seeding failed; check Atlas connectivity in docker compose logs web.' >&2; exec apache2-foreground"
+
+  # Base desechable para las pruebas automatizadas: vive en memoria y no se publica.
+  mongo-test:
+    image: mongo:8.0
+    tmpfs:
+      - /data/db
+      - /data/configdb
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 10

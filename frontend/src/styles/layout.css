@@ -1,0 +1,179 @@
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.navbar1 {
+  background: linear-gradient(90deg, #1e6fb8, #0f4c81, #1fa89a, #2fbf71, #7ed957);
+  flex: 0 0 5px;
+  height: 5px;
+}
+
+.app-footer {
+  background: linear-gradient(90deg, #7ed957 0%, #2fbf71 25%, #1fa89a 50%, #1e6fb8 75%, #0f4c81 100%);
+  flex: 0 0 5px;
+}
+
+.app-body {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* Las vistas se adaptan al ancho de esta zona, no al de la ventana. */
+.app-content {
+  container: content / inline-size;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: auto;
+}
+
+.sidebar {
+  animation: sidebar-in 0.5s ease;
+  background: #fff;
+  border-right: 1px solid #e6e6e6;
+  flex: 0 0 max(16.6667%, 170px);
+  flex-direction: column;
+  min-width: 0;
+  overflow-y: auto;
+}
+
+@keyframes sidebar-in {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+}
+
+.sidebar .logo {
+  animation: logo-in 0.6s ease;
+  margin-bottom: 1rem;
+}
+
+@keyframes logo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+.menu-links {
+  flex: 1;
+}
+
+.menu-links a {
+  animation: menu-item-in 0.4s backwards;
+  border-left: 3px solid transparent;
+  color: #333;
+  display: block;
+  font-size: 15px;
+  padding: 14px 18px;
+  text-decoration: none;
+  transition: 0.25s;
+}
+
+.menu-links a:nth-child(1) { animation-delay: 0.2s; }
+.menu-links a:nth-child(2) { animation-delay: 0.3s; }
+.menu-links a:nth-child(3) { animation-delay: 0.4s; }
+.menu-links a:nth-child(4) { animation-delay: 0.5s; }
+.menu-links a:nth-child(5) { animation-delay: 0.6s; }
+
+@keyframes menu-item-in {
+  from {
+    opacity: 0;
+    transform: translateX(-15px);
+  }
+}
+
+.menu-links a i {
+  color: #1e6fb8;
+  margin-right: 8px;
+}
+
+.menu-links a:hover {
+  background: #f4f8fb;
+  transform: translateX(3px);
+}
+
+.menu-links a.active {
+  background: #f0f6fc;
+  border-left-color: #1e6fb8;
+  font-weight: 600;
+}
+
+.usuario-box {
+  border-top: 1px solid #e6e6e6;
+  padding: 15px 0;
+}
+
+.usuario-box .mb-2 {
+  color: #333;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  padding: 0 18px;
+}
+
+.logout-link {
+  color: #555;
+  display: block;
+  font-size: 14px;
+  padding: 8px 18px;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.logout-link:hover {
+  background: #f4f8fb;
+  color: #0f4c81;
+}
+
+.app-menu.offcanvas {
+  max-width: 85vw;
+  width: 320px;
+}
+
+.app-menu .logo {
+  max-height: 80px;
+  max-width: 220px;
+  object-fit: contain;
+}
+
+.app-menu .menu-links a {
+  align-items: center;
+  animation: none;
+  display: flex;
+  min-height: 48px;
+}
+
+@media (max-width: 767.98px) {
+  .navbar1 {
+    align-items: center;
+    background: #eaf4fb;
+    border-bottom: 3px solid #2fbf71;
+    box-shadow: 0 2px 8px rgba(15, 76, 129, 0.16);
+    display: flex;
+    flex-basis: 56px;
+    gap: 0.75rem;
+    height: 56px;
+    padding: 8px 12px;
+  }
+
+  .navbar1 .btn {
+    background: #f0f6fc;
+    border-color: #d7e7f5;
+    color: #0f4c81;
+    min-height: 40px;
+    min-width: 44px;
+  }
+
+  .mobile-brand img {
+    display: block;
+    height: 40px;
+    max-width: min(60vw, 180px);
+    object-fit: contain;
+    width: auto;
+  }
+}

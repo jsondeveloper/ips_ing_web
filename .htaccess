@@ -2,17 +2,15 @@ Options -Indexes
 
 RewriteEngine On
 
-RewriteCond %{THE_REQUEST} \s/+frontend/app/auth/login\.php(?:[?\s]) [NC]
-RewriteRule ^frontend/app/auth/login\.php$ /login [R=302,L]
-RewriteCond %{THE_REQUEST} \s/+frontend/app/auth/register\.php(?:[?\s]) [NC]
-RewriteRule ^frontend/app/auth/register\.php$ /register [R=302,L]
-RewriteCond %{THE_REQUEST} \s/+frontend/app/auth/logout\.php(?:[?\s]) [NC]
-RewriteRule ^frontend/app/auth/logout\.php$ /logout [R=302,L]
+# /api la atiende Laravel (ver api/.htaccess).
+RewriteRule ^api(/|$) - [END]
 
-RewriteRule ^login/?$ frontend/app/auth/login.php [END]
-RewriteRule ^register/?$ frontend/app/auth/register.php [END]
-RewriteRule ^logout/?$ frontend/app/auth/logout.php [END]
-RewriteRule ^auth/login/?$ frontend/app/controllers/AuthController.php?accion=login [END,QSA]
+# Archivos de la interfaz compilada (frontend/dist).
+RewriteCond %{DOCUMENT_ROOT}/frontend/dist/$1 -f
+RewriteRule ^(.*)$ frontend/dist/$1 [END]
+
+# Cualquier otra ruta la resuelve React Router.
+RewriteRule ^ frontend/dist/index.html [END]
 
 <FilesMatch "^\.">
     Require all denied

@@ -1,0 +1,238 @@
+.crud-page {
+  padding: 1.5rem 0.75rem;
+}
+
+.crud-page .card,
+.crud-modal .card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.toolbar {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.toolbar h3 {
+  color: #0f4c81;
+  flex: 1;
+  font-weight: 600;
+  margin: 0;
+}
+
+.toolbar input {
+  border-color: #e6e6e6;
+  border-radius: 6px;
+  flex: 2;
+  min-width: 150px;
+  width: auto;
+}
+
+.crud-page .table th,
+.crud-page .table td {
+  font-size: 0.875rem;
+  vertical-align: middle;
+}
+
+.crud-page .table tbody td {
+  padding: 0.35rem 0.5rem;
+  white-space: nowrap;
+}
+
+.btn-editar,
+.btn-eliminar,
+.btn-guardar,
+.btn-volver {
+  color: #fff;
+  font-weight: 500;
+}
+
+.btn-editar { background: #1e6fb8; border-color: #1e6fb8; }
+.btn-editar:hover { background: #0f4c81; border-color: #0f4c81; color: #fff; }
+.btn-eliminar { background: #2fbf71; border-color: #2fbf71; }
+.btn-eliminar:hover { background: #1fa89a; border-color: #1fa89a; color: #fff; }
+.btn-guardar,
+.btn-guardar:disabled { background: #2fbf71; border-color: #2fbf71; color: #fff; }
+.btn-guardar:hover { background: #1fa89a; border-color: #1fa89a; color: #fff; }
+.btn-volver { background: #0f4c81; border-color: #0f4c81; }
+.btn-volver:hover { background: #1e6fb8; border-color: #1e6fb8; color: #fff; }
+
+.badge-examen {
+  border-radius: 6px;
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 0.35em 0.5em;
+}
+
+.badge-Sangre { background: #1e6fb8; }
+.badge-Orina { background: #1fa89a; }
+.badge-RayosX { background: #0f4c81; }
+.badge-Ultrasonido { background: #2fbf71; }
+.badge-Electrocardiograma { background: #7ed957; }
+
+/* Formularios en ventana modal */
+
+.crud-modal .modal-content {
+  background: transparent;
+  border: none;
+}
+
+.crud-modal .modal-body {
+  padding: 0;
+}
+
+.crud-modal h3 {
+  color: #0f4c81;
+  font-weight: 600;
+}
+
+.crud-modal .form-label {
+  color: #0f4c81;
+  font-weight: 500;
+}
+
+.crud-modal .form-control.is-invalid { border-color: #dc3545; }
+.crud-modal .form-control.is-valid { border-color: #2fbf71; }
+
+.hora-disponible { color: #2fbf71; font-weight: 600; }
+.hora-ocupada { color: #dc3545; font-weight: 600; }
+
+/* En zonas estrechas cada fila de la tabla se muestra como una tarjeta. */
+
+@container content (max-width: 767.98px) {
+  .crud-page {
+    padding: 0.5rem;
+  }
+
+  .toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .toolbar > * {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .toolbar h3 {
+    font-size: 1.2rem;
+  }
+
+  .toolbar input {
+    width: 100%;
+  }
+
+  .toolbar input,
+  .toolbar button {
+    min-height: 44px;
+  }
+
+  .crud-page .table-responsive {
+    overflow: visible;
+  }
+
+  .crud-page .table {
+    display: block;
+  }
+
+  .crud-page .table thead {
+    height: 1px;
+    left: -10000px;
+    overflow: hidden;
+    position: absolute;
+    width: 1px;
+  }
+
+  .crud-page .table tbody {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .crud-page .table tbody tr {
+    background: #fff;
+    border: 1px solid #e6e6e6;
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: hidden;
+    padding: 0.35rem 0.75rem;
+  }
+
+  .crud-page .table tbody td {
+    align-items: flex-start;
+    border: 0;
+    border-bottom: 1px solid #f0f2f4;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    padding: 0.55rem 0.25rem;
+    text-align: left !important;
+    white-space: normal;
+  }
+
+  .crud-page .table tbody td::before {
+    color: #64748b;
+    content: attr(data-label);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.035em;
+    margin-bottom: 0.15rem;
+    text-transform: uppercase;
+  }
+
+  .crud-page .table tbody td:first-child {
+    color: #0f4c81;
+    font-size: 1rem;
+    font-weight: 600;
+    grid-column: 1 / -1;
+  }
+
+  .crud-page .table tbody td:last-child {
+    border-bottom: 0;
+    grid-column: 1 / -1;
+  }
+
+  .crud-page .table tbody td:last-child .d-flex {
+    justify-content: flex-start !important;
+    width: 100%;
+  }
+
+  .crud-page .table tbody .btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .crud-page .table tbody .table-empty td::before {
+    content: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .crud-modal .modal-dialog {
+    margin: 0.5rem;
+    max-width: none;
+    width: calc(100% - 1rem);
+  }
+
+  .crud-modal .modal-content {
+    max-height: calc(100dvh - 1rem);
+    overflow-y: auto;
+  }
+
+  .crud-modal .card-body {
+    padding: 0.875rem;
+  }
+
+  .crud-modal .btn {
+    min-height: 44px;
+  }
+}
