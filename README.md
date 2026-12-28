@@ -99,6 +99,15 @@ docker compose down
 
 La guía local detallada está en [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 
+## Despliegue en Google Cloud Run
+
+La guía completa, con la justificación de la capa gratuita y la configuración de seguridad, está en [`docs/CLOUD_RUN.md`](docs/CLOUD_RUN.md). En resumen, con Google Cloud CLI instalado y la sesión iniciada:
+
+```powershell
+.\deploy\cloudrun\configurar.ps1 -ProjectId ips-almavida-SU-SUFIJO   # una vez
+.\deploy\cloudrun\desplegar.ps1  -ProjectId ips-almavida-SU-SUFIJO   # en cada cambio
+```
+
 ## Despliegue en Render
 
 La aplicación también está desplegada como servicio Docker en Render: [ips-ing-web.onrender.com](https://ips-ing-web.onrender.com). Render construye el `Dockerfile` desde la raíz del repositorio; no utiliza las variables declaradas únicamente en `docker-compose.yml` ni lee el `.env` local.

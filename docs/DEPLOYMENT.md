@@ -1,6 +1,6 @@
 # Despliegue local con MongoDB Atlas
 
-La aplicación (interfaz React y API Laravel) se ejecuta en Docker Desktop en tu computador. MongoDB Atlas aloja únicamente la base de datos; no se despliegan la aplicación ni otros servicios en AWS o en otra nube.
+Esta guía ejecuta la aplicación (interfaz React y API Laravel) en Docker Desktop en tu computador, con MongoDB Atlas como base de datos. Para publicarla en la nube, sigue [`CLOUD_RUN.md`](CLOUD_RUN.md).
 
 ```text
 Navegador -> Docker Desktop (Apache/PHP + Laravel) -> MongoDB Atlas
