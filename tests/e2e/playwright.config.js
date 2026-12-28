@@ -34,6 +34,11 @@ module.exports = defineConfig({
       use: { ...devices['Pixel 5'] },
     },
     {
+      name: 'tablet',
+      testMatch: /tablet\.spec\.js/,
+      use: { ...devices['Desktop Chrome'], viewport: { width: 820, height: 1180 }, hasTouch: true },
+    },
+    {
       name: 'cloud',
       testMatch: /cloud\.spec\.js/,
       use: { ...devices['Desktop Chrome'], viewport: { width: 1366, height: 900 } },

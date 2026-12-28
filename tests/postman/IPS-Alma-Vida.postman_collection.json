@@ -106,6 +106,87 @@
           }
         },
         {
+          "name": "Usuario autenticado (GET 200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Devuelve el usuario del token', () => pm.expect(pm.response.json().data.email).to.eql(pm.environment.get('email') || pm.collectionVariables.get('email')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/user",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "user"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Registro con correo duplicado (POST 400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('400 Bad Request', () => pm.response.to.have.status(400));",
+                  "pm.test('Informa el correo duplicado', () => pm.expect(pm.response.json().error.details).to.have.property('email'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"QA duplicado\",\n  \"email\": \"{{email}}\",\n  \"password\": \"secreta123\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
           "name": "Login con contraseña incorrecta (POST 401)",
           "event": [
             {
@@ -898,6 +979,52 @@
               }
             }
           }
+        },
+        {
+          "name": "Horas ocupadas por fecha y examen (GET 200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Devuelve una lista', () => pm.expect(pm.response.json().data).to.be.an('array'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/citas/horas-ocupadas?fecha=2027-03-10&tipo_examen=Sangre",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "horas-ocupadas"
+              ],
+              "query": [
+                {
+                  "key": "fecha",
+                  "value": "2027-03-10"
+                },
+                {
+                  "key": "tipo_examen",
+                  "value": "Sangre"
+                }
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "Listar citas (GET 200)",

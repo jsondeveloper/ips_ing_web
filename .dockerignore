@@ -11,3 +11,5 @@ aws-rds-global-bundle.pem
 tests
 docs
 *.log
+**/node_modules
+frontend/dist

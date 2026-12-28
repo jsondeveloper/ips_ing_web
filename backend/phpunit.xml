@@ -22,9 +22,12 @@
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="BROADCAST_CONNECTION" value="null"/>
-        <env name="CACHE_STORE" value="array"/>
+        <!-- Forzado: con la cache en disco del contenedor, el limite de login persiste entre ejecuciones. -->
+        <env name="CACHE_STORE" value="array" force="true"/>
+        <server name="CACHE_STORE" value="array" force="true"/>
         <env name="DB_CONNECTION" value="mongodb"/>
-        <env name="MONGODB_URI" value="mongodb://127.0.0.1:27017"/>
+        <!-- Servidor exclusivo de las pruebas; docker-compose.yml lo apunta al servicio mongo-test. -->
+        <env name="MONGODB_TEST_URI" value="mongodb://127.0.0.1:27017"/>
         <env name="MONGODB_DATABASE" value="ips_almavida_testing" force="true"/>
         <env name="DB_URL" value=""/>
         <env name="MAIL_MAILER" value="array"/>

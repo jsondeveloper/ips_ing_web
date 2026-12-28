@@ -1,6 +1,6 @@
 # Despliegue local con MongoDB Atlas
 
-La aplicación (interfaz PHP y API Laravel) se ejecuta en Docker Desktop en tu computador. MongoDB Atlas aloja únicamente la base de datos; no se despliegan la aplicación ni otros servicios en AWS o en otra nube.
+La aplicación (interfaz React y API Laravel) se ejecuta en Docker Desktop en tu computador. MongoDB Atlas aloja únicamente la base de datos; no se despliegan la aplicación ni otros servicios en AWS o en otra nube.
 
 ```text
 Navegador -> Docker Desktop (Apache/PHP + Laravel) -> MongoDB Atlas
@@ -19,7 +19,7 @@ docker compose version
 docker info
 ```
 
-No necesitas instalar PHP, Composer ni MongoDB en Windows para ejecutar la aplicación con Docker.
+No necesitas instalar PHP, Composer, Node.js ni MongoDB en Windows para ejecutar la aplicación con Docker.
 
 ## 2. Preparar MongoDB Atlas
 
@@ -60,7 +60,7 @@ docker compose up --build -d
 docker compose ps
 ```
 
-Solo debe aparecer el servicio `web`; MongoDB se ejecuta en Atlas. Abre `http://localhost:8080`, crea una cuenta e inicia sesión. Al arrancar, el contenedor inicializa los índices y carga datos ficticios de demostración en Atlas. El seeder es idempotente y no borra los datos existentes.
+Deben aparecer los servicios `web` y `mongo-test` (solo para pruebas); los datos de la aplicación están en Atlas. Abre `http://localhost:8080`, crea una cuenta e inicia sesión. Al arrancar, el contenedor inicializa los índices y carga datos ficticios de demostración en Atlas. El seeder es idempotente y no borra los datos existentes.
 
 ## 4. Operación local
 
@@ -82,7 +82,7 @@ Ejecutar las pruebas:
 docker compose exec web sh -c "cd backend && php artisan test"
 ```
 
-Las pruebas usan la base separada `ips_almavida_testing` en el mismo cluster Atlas y limpian sus colecciones antes de cada prueba. Si las ejecutas, concede al usuario de base de datos el rol `readWrite` también sobre esa base. No configures la base de producción para las pruebas.
+Las pruebas no se conectan a Atlas: usan el servicio `mongo-test` de Docker Compose, un MongoDB desechable en memoria que no publica puertos. En él limpian la base `ips_almavida_testing` antes de cada prueba. La variable `MONGODB_TEST_URI` define ese servidor; nunca la apuntes a datos que quieras conservar.
 
 Actualizar la aplicación después de cambios en el código:
 
@@ -101,6 +101,7 @@ docker compose down
 | Síntoma | Qué revisar |
 |---|---|
 | `No suitable servers found` o timeout | Que Atlas esté activo, que el computador tenga acceso a Internet y que la IP pública actual esté en **Network Access**. |
+| `TLS handshake failed: ... tlsv1 alert internal error` | La causa habitual es que la IP pública actual no está autorizada: agrégala en **Network Access** (**Add Current IP Address**). |
 | `Authentication failed` | Usuario y contraseña de **Database Access**; codifica para URL los caracteres reservados de la contraseña. |
 | La aplicación inicia pero no muestra datos | Revisar `MONGODB_URI`, `MONGODB_DATABASE` y `docker compose logs --tail=100 web`. |
 | `Class "MongoDB\\Client" not found` | Reconstruir la imagen con `docker compose up --build -d`. |

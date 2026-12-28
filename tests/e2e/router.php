@@ -2,58 +2,42 @@
 
 /**
  * Router para ejecutar la aplicación con el servidor embebido de PHP.
- * Reproduce las reglas principales de .htaccess para pruebas locales de QA:
+ * Reproduce las reglas de .htaccess para pruebas locales de QA. Antes hay que
+ * compilar la interfaz (npm run build en frontend/):
  *   php -S 127.0.0.1:8080 -t . tests/e2e/router.php
  */
 
-$docRoot = realpath(dirname(__DIR__, 2));
+$docRoot = dirname(__DIR__, 2);
 $uri = rawurldecode(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
 
-// Denegar archivos ocultos y rutas privadas equivalentes a .htaccess.
-if (preg_match('#(^|/)\.#', $uri) || str_starts_with($uri, '/backend/') || str_starts_with($uri, '/backend') && $uri !== '/backend' || str_starts_with($uri, '/frontend/config/')) {
-    http_response_code(403);
-    echo 'Forbidden';
+if ($uri === '/api' || str_starts_with($uri, '/api/')) {
+    require $docRoot.'/api/index.php';
+
     return true;
 }
 
-$target = null;
-$cleanUri = rtrim($uri, '/');
-if ($cleanUri === '') {
-    $cleanUri = '/';
+$dist = realpath($docRoot.'/frontend/dist');
+if ($dist === false) {
+    http_response_code(503);
+    echo 'Falta compilar la interfaz: cd frontend && npm ci && npm run build';
+
+    return true;
 }
 
-$simpleRoutes = [
-    '/' => '/frontend/index.php',
-    '/login' => '/frontend/app/auth/login.php',
-    '/register' => '/frontend/app/auth/register.php',
-    '/logout' => '/frontend/app/auth/logout.php',
+$file = realpath($dist.$uri);
+if ($file === false || ! is_file($file) || ! str_starts_with($file, $dist.DIRECTORY_SEPARATOR)) {
+    $file = $dist.DIRECTORY_SEPARATOR.'index.html';
+}
+
+$types = [
+    'html' => 'text/html; charset=UTF-8',
+    'js' => 'text/javascript',
+    'css' => 'text/css',
+    'png' => 'image/png',
+    'woff' => 'font/woff',
+    'woff2' => 'font/woff2',
 ];
+header('Content-Type: '.($types[strtolower(pathinfo($file, PATHINFO_EXTENSION))] ?? 'application/octet-stream'));
+readfile($file);
 
-if (isset($simpleRoutes[$cleanUri])) {
-    $target = $docRoot.$simpleRoutes[$cleanUri];
-} elseif ($cleanUri === '/auth/login') {
-    $_GET['accion'] = 'login';
-    $target = $docRoot.'/frontend/app/controllers/AuthController.php';
-} elseif ($cleanUri === '/auth/register') {
-    $_GET['accion'] = 'register';
-    $target = $docRoot.'/frontend/app/controllers/AuthController.php';
-} elseif ($cleanUri === '/api' || str_starts_with($cleanUri, '/api/')) {
-    $target = $docRoot.'/api/index.php';
-} else {
-    $candidate = realpath($docRoot.$uri);
-    if ($candidate === false || !is_file($candidate) || !str_starts_with($candidate, $docRoot)) {
-        http_response_code(404);
-        echo 'Not Found';
-        return true;
-    }
-
-    if (strtolower(pathinfo($candidate, PATHINFO_EXTENSION)) !== 'php') {
-        return false;
-    }
-
-    $target = $candidate;
-}
-
-chdir(dirname($target));
-require $target;
 return true;

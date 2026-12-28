@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\RegistraCreacion;
 use MongoDB\Laravel\Eloquent\Model;
 
 class Cita extends Model
 {
+    use RegistraCreacion;
+
     protected $connection = 'mongodb';
 
     protected $collection = 'citas';

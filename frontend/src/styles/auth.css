@@ -1,0 +1,107 @@
+.auth-page {
+  align-items: center;
+  background: linear-gradient(135deg, #2fbf71, #0f4c81);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+}
+
+.auth-column {
+  width: min(100%, 455px);
+}
+
+.auth-page .card {
+  animation: auth-in 0.6s ease;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+@keyframes auth-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+.auth-page .card-body {
+  padding: clamp(1rem, 4vw, 35px);
+}
+
+.auth-page .logo {
+  display: block;
+  margin: 0 auto 25px;
+  max-height: 140px;
+  object-fit: contain;
+  width: 100%;
+}
+
+.auth-page .input-group {
+  margin-bottom: 18px;
+}
+
+.auth-page .input-group + .invalid-feedback {
+  margin: -12px 0 14px;
+}
+
+.auth-page .input-group-text {
+  background: #f7fafc;
+  border: 1px solid #e6e6e6;
+  border-radius: 8px 0 0 8px;
+  border-right: none;
+}
+
+.auth-page .form-control {
+  border-color: #e6e6e6;
+  border-radius: 0 8px 8px 0;
+  padding: 10px;
+}
+
+.auth-page .form-control:focus {
+  border-color: #1e6fb8;
+  box-shadow: 0 0 0 0.2rem rgba(30, 111, 184, 0.25);
+}
+
+.auth-page .form-control.is-invalid { border-color: #dc3545; }
+.auth-page .form-control.is-valid { border-color: #2fbf71; }
+
+.btn-login,
+.btn-register {
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  padding: 10px;
+  transition: all 0.2s;
+}
+
+.btn-login,
+.btn-login:disabled {
+  background: #0f4c81;
+}
+
+.btn-register,
+.btn-register:disabled {
+  background: #2fbf71;
+}
+
+.btn-login:hover {
+  background: #1e6fb8;
+  transform: translateY(-1px);
+}
+
+.btn-register:hover {
+  background: #1fa89a;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 767.98px) {
+  .auth-page .logo {
+    margin-bottom: 1.25rem;
+    max-height: 100px;
+    width: min(100%, 290px);
+  }
+}

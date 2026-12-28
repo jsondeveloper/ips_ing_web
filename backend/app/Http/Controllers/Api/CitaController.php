@@ -50,6 +50,29 @@ class CitaController extends Controller
         return (new CitaResource($cita))->response()->setStatusCode(201);
     }
 
+    /** Horas (HH:00) ya reservadas para un tipo de examen en una fecha. */
+    public function horasOcupadas(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'fecha' => ['required', 'date_format:Y-m-d'],
+            'tipo_examen' => ['required', 'string', 'max:100'],
+            'excluir' => ['nullable', 'string', 'regex:/^[a-f0-9]{24}$/i'],
+        ]);
+
+        $horas = Cita::where('tipo_examen', $data['tipo_examen'])
+            ->where('fecha_cita', '>=', $data['fecha'].' 00:00:00')
+            ->where('fecha_cita', '<', $data['fecha'].' 24:00:00')
+            ->get(['fecha_cita'])
+            // Al reprogramar, la cita que se edita no ocupa su propio horario.
+            ->reject(static fn (Cita $cita): bool => (string) $cita->getKey() === ($data['excluir'] ?? null))
+            ->map(static fn (Cita $cita): string => substr($cita->fecha_cita, 11, 5))
+            ->unique()
+            ->sort()
+            ->values();
+
+        return response()->json(['data' => $horas]);
+    }
+
     public function show(Cita $cita): CitaResource
     {
         return new CitaResource($this->attachPaciente($cita));
