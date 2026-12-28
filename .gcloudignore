@@ -1,0 +1,20 @@
+# Lo que "gcloud run deploy --source ." NO sube a Google Cloud. Nunca suba secretos.
+.gcloudignore
+.git/
+.idea/
+.env
+.env.*
+!.env.example
+node_modules/
+/frontend/dist/
+/backend/vendor/
+/backend/bootstrap/cache/*.php
+/backend/storage/logs/*.log
+/backend/storage/framework/cache/data/
+/backend/storage/framework/sessions/*
+!/backend/storage/framework/sessions/.gitignore
+/backend/storage/framework/views/*.php
+/tests/
+/docs/
+/deploy/
+*.log
