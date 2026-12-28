@@ -122,7 +122,7 @@ input, select { border-radius:8px; border:1px solid #E6E6E6; padding:6px 10px; }
 $tipo = $cita['tipo_examen'] ?? 'No definido';
 $badgeClass = "badge-".str_replace(' ','',$tipo);
 ?>
-<span class="badge badge-examen <?= $badgeClass ?>"><?= $tipo ?></span>
+<span class="badge badge-examen <?= htmlspecialchars($badgeClass) ?>"><?= htmlspecialchars($tipo) ?></span>
 </td>
 <td><?= htmlspecialchars($cita['empresa'] ?? '—') ?></td>
 <td><?= date('d/m/Y', strtotime($cita['fecha_cita'])) ?></td>
@@ -130,7 +130,7 @@ $badgeClass = "badge-".str_replace(' ','',$tipo);
 <td class="text-center">
 <div class="d-flex justify-content-center flex-wrap gap-1">
 <button class="btn btn-guardar btn-sm btn-editar btn-lightbox" data-id="<?= $cita['id'] ?>"><i class="bi bi-pencil-square"></i></button>
-<a href="../../controllers/CitaController.php?accion=eliminar&id=<?= $cita['id'] ?>" class="btn btn-sm btn-volver btn-eliminar" onclick="return confirm('¿Eliminar cita?')"><i class="bi bi-trash"></i></a>
+<button type="button" class="btn btn-sm btn-volver btn-eliminar" data-id="<?= $cita['id'] ?>" aria-label="Eliminar cita"><i class="bi bi-trash"></i></button>
 </div>
 </td>
 </tr>
@@ -189,8 +189,10 @@ function inicializarHoras(){
         const fecha = fechaInput.value;
         const examen = examenInput.value;
         if(!fecha || !examen) return;
-        fetch(`../../controllers/CitaController.php?accion=horas_ocupadas&fecha=${fecha}&examen=${examen}`)
-        .then(r=>r.json())
+        const params = new URLSearchParams({fecha, tipo_examen: examen});
+        const citaId = document.querySelector('#formCita input[name="id"]')?.value;
+        if(citaId) params.set('excluir', citaId);
+        ipsApi.request(`citas/horas-ocupadas?${params}`)
         .then(ocupadas=>{
             horaSelect.innerHTML = '<option value="">-- Seleccione una hora --</option>';
             for(let h=8; h<=17; h++){
@@ -202,10 +204,11 @@ function inicializarHoras(){
 
            // Seleccionar la hora existente si estamos editando
 const horaActual = horaSelect.dataset.horaActual; // <-- tomamos el valor de data-hora-actual
-if(horaActual){
+// Si en la nueva fecha esa hora está ocupada, se obliga a elegir otra.
+if(horaActual && !ocupadas.includes(horaActual)){
     horaSelect.value = fechaInput.value + "T" + horaActual; 
 }
-        });
+        }).catch(mostrarError);
     }
 
     // Disparar carga cuando cambian inputs

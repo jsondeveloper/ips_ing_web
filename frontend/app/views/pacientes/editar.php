@@ -1,5 +1,6 @@
 <?php
 require_once "../../middleware/auth.php";
+require_once "../../middleware/fragment.php";
 require_once __DIR__ . "/../../models/Paciente.php";
 require_once __DIR__ . "/../../models/Empresa.php";
 
@@ -63,7 +64,7 @@ h3 { color:#0F4C81; font-weight:600; margin-bottom:20px; }
 <div class="card shadow">
 <h3><i class="bi bi-pencil-square"></i> Editar Paciente</h3>
 
-<form id="formPaciente" action="../../controllers/PacienteController.php?accion=actualizar" method="POST" novalidate>
+<form id="formPaciente" novalidate>
 
 <input type="hidden" name="id" value="<?= $paciente['id'] ?>">
 
@@ -171,46 +172,5 @@ h3 { color:#0F4C81; font-weight:600; margin-bottom:20px; }
 </form>
 </div>
 
-<script>
-// Calcula edad automáticamente
-function calcularEdad(fecha){
-    if(!fecha) return '';
-    const hoy = new Date();
-    const nacimiento = new Date(fecha);
-    let edad = hoy.getFullYear() - nacimiento.getFullYear();
-    const m = hoy.getMonth() - nacimiento.getMonth();
-    if(m < 0 || (m===0 && hoy.getDate() < nacimiento.getDate())) edad--;
-    return edad;
-}
-
-const fechaInput = document.getElementById('fechaNacimiento');
-const edadInput = document.getElementById('edadPaciente');
-fechaInput.addEventListener('change', () => {
-    edadInput.value = calcularEdad(fechaInput.value);
-});
-
-// Validación con colores y mensajes
-const form = document.getElementById('formPaciente');
-form.addEventListener('submit', function(e){
-    let valido = true;
-    form.querySelectorAll('input,select').forEach(input=>{
-        if(!input.checkValidity()){
-            input.classList.add('is-invalid');
-            input.classList.remove('is-valid');
-            const feedback = input.nextElementSibling;
-            if(feedback && feedback.classList.contains('invalid-feedback')) feedback.style.display='block';
-            valido=false;
-        } else {
-            input.classList.remove('is-invalid');
-            input.classList.add('is-valid');
-            const feedback = input.nextElementSibling;
-            if(feedback && feedback.classList.contains('invalid-feedback')) feedback.style.display='none';
-        }
-    });
-    if(!valido) e.preventDefault();
-});
-</script>
-
-<script src="../../assets/js/api-client.js"></script>
 </body>
 </html>

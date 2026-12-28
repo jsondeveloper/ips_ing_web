@@ -148,6 +148,8 @@ Credenciales incorrectas para el correo
 
 <form id="formLogin" action="/auth/login" method="POST" novalidate>
 
+<input type="hidden" name="token">
+
 <div class="input-group">
 <span class="input-group-text">
 <i class="bi bi-envelope"></i>
@@ -232,6 +234,10 @@ fetch(new URL('../../../api/login', window.location.href), {
     const payload = await response.json();
     if(!response.ok) throw new Error(payload.error?.message || 'No se pudo iniciar sesión.');
     sessionStorage.setItem('apiToken', payload.token);
+    // El servidor web solo recibe el token; la contraseña se envía únicamente a la API.
+    form.elements.token.value = payload.token;
+    form.elements.email.disabled = true;
+    form.elements.password.disabled = true;
     window.ipsLoading.showNavigation();
     HTMLFormElement.prototype.submit.call(form);
 })

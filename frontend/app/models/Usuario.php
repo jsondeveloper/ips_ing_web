@@ -1,29 +1,24 @@
 <?php
 
-require_once __DIR__ . "/../../config/database.php";
+require_once __DIR__ . '/../services/ApiClient.php';
 
-class Usuario {
+/** Operaciones sobre el usuario dueño de un token de la API. */
+class Usuario
+{
+    private ApiClient $api;
 
-private $conn;
+    public function __construct(string $token)
+    {
+        $this->api = new ApiClient($token);
+    }
 
-public function __construct(){
-$db = new Database();
-$this->conn = $db->conectar();
-}
+    public function actual(): array
+    {
+        return $this->api->get('user');
+    }
 
-public function buscarPorEmail($email){
-    return $this->conn->selectCollection("usuarios")->findOne(["email" => $email]);
-}
-
-public function registrar($nombre,$email,$password){
-    $result = $this->conn->selectCollection("usuarios")->insertOne([
-        "nombre" => $nombre,
-        "email" => $email,
-        "password" => password_hash($password, PASSWORD_DEFAULT),
-        "created_at" => date("Y-m-d H:i:s"),
-    ]);
-
-    return $result->getInsertedCount() === 1;
-}
-
+    public function cerrarSesion(): void
+    {
+        $this->api->post('logout');
+    }
 }

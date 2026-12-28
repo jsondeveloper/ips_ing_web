@@ -18,4 +18,5 @@ services:
       SESSION_DRIVER: file
       CACHE_STORE: file
       QUEUE_CONNECTION: sync
+      API_BASE_URL: ${API_BASE_URL:-http://127.0.0.1/api}
     command: sh -c "php backend/artisan db:seed || echo 'MongoDB seeding failed; check Atlas connectivity in docker compose logs web.' >&2; exec apache2-foreground"

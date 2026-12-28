@@ -1,5 +1,6 @@
 <?php
 require_once "../../middleware/auth.php";
+require_once "../../middleware/fragment.php";
 require_once "../../models/Empresa.php";
 
 $empresaModel = new Empresa();
@@ -162,7 +163,7 @@ input, select {
 
 <h3 class="mb-4"><i class="bi bi-person-plus"></i> Registrar Paciente</h3>
 
-<form id="formPaciente" action="../../controllers/PacienteController.php?accion=guardar" method="POST" novalidate>
+<form id="formPaciente" novalidate>
 
 <div class="row">
 
@@ -263,44 +264,5 @@ input, select {
 </div>
 </div>
 
-<script>
-// Calcular edad automáticamente
-function calcularEdad(fechaNacimiento){
-if(!fechaNacimiento) return '';
-const hoy = new Date();
-const nacimiento = new Date(fechaNacimiento);
-let edad = hoy.getFullYear() - nacimiento.getFullYear();
-const m = hoy.getMonth() - nacimiento.getMonth();
-if(m < 0 || (m === 0 && hoy.getDate() < nacimiento.getDate())){
-    edad--;
-}
-return edad;
-}
-
-document.getElementById('fechaNacimiento').addEventListener('change',function(){
-    document.getElementById('edadPaciente').value = calcularEdad(this.value);
-});
-
-// Validación de formulario
-document.getElementById('formPaciente').addEventListener('submit',function(e){
-const form = e.target;
-let valido = true;
-form.querySelectorAll('input,select').forEach(input=>{
-    if(!input.checkValidity()){
-        input.classList.add('is-invalid');
-        input.classList.remove('is-valid');
-        if(input.nextElementSibling) input.nextElementSibling.style.display='block';
-        valido=false;
-    } else {
-        input.classList.remove('is-invalid');
-        input.classList.add('is-valid');
-        if(input.nextElementSibling) input.nextElementSibling.style.display='none';
-    }
-});
-if(!valido) e.preventDefault();
-});
-</script>
-
-<script src="../../assets/js/api-client.js"></script>
 </body>
 </html>

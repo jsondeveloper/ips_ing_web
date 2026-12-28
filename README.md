@@ -28,15 +28,19 @@ Apache/PHP en Docker o Render
 MongoDB Atlas
 ```
 
-- `frontend/`: vistas, modelos PHP que consultan MongoDB y recursos de interfaz.
+- `frontend/`: capa de presentación. Obtiene y modifica datos únicamente a través de la API REST (`app/services/ApiClient.php` en el servidor y `app/assets/js/api-client.js` en el navegador); no accede a MongoDB.
 - `backend/`: API Laravel, autenticación Sanctum, modelos y seeders.
 - `api/`: puente público `/api` que envía las solicitudes a Laravel y conserva el encabezado `Authorization`.
-- La interfaz y la API comparten la base configurada con `MONGODB_URI` y `MONGODB_DATABASE`.
+- Solo la API se conecta a la base configurada con `MONGODB_URI` y `MONGODB_DATABASE`.
+- El frontend llama a la API en `API_BASE_URL` (por defecto `http://127.0.0.1/api`, el Apache del mismo contenedor). Solo hay que definirla si la API se publica en otro lugar.
 
 Endpoints principales de la API:
 
 - `POST /api/login`: valida credenciales y devuelve un token Sanctum.
+- `POST /api/register`: crea una cuenta.
+- `GET /api/user`: devuelve el usuario del token.
 - `POST /api/logout`: revoca el token actual.
+- `GET /api/citas/horas-ocupadas?fecha=AAAA-MM-DD&tipo_examen=…&excluir=<id>`: horas ya reservadas.
 - `/api/empresas`, `/api/pacientes` y `/api/citas`: recursos protegidos; requieren `Authorization: Bearer <token>`.
 
 La colección de Postman está en [`tests/postman/IPS-Alma-Vida.postman_collection.json`](tests/postman/IPS-Alma-Vida.postman_collection.json).

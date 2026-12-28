@@ -1,4 +1,5 @@
-<?php require_once "../../middleware/auth.php"; ?>
+<?php require_once "../../middleware/auth.php";
+require_once "../../middleware/fragment.php"; ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -124,7 +125,7 @@ input, select {
 
 <h3 class="mb-4"><i class="bi bi-building"></i> Crear Empresa</h3>
 
-<form id="formEmpresa" action="../../controllers/EmpresaController.php?accion=guardar" method="POST" novalidate>
+<form id="formEmpresa" novalidate>
 
 <div class="row">
 
@@ -174,25 +175,5 @@ El teléfono es obligatorio.
 </form>
 </div>
 
-<script>
-document.getElementById("formEmpresa").addEventListener("submit", function(e){
-    let valido = true;
-    this.querySelectorAll("input[required]").forEach(input => {
-        if(input.value.trim()===""){
-            valido=false;
-            input.classList.add("is-invalid");
-            input.classList.remove("is-valid");
-            input.nextElementSibling.style.display="block";
-        } else {
-            input.classList.remove("is-invalid");
-            input.classList.add("is-valid");
-            input.nextElementSibling.style.display="none";
-        }
-    });
-    if(!valido) e.preventDefault();
-});
-</script>
-
-<script src="../../assets/js/api-client.js"></script>
 </body>
 </html>

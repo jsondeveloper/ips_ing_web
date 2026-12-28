@@ -137,7 +137,7 @@ font-size:0.85rem;
 
 <img class="logo" src="/frontend/img/logo2.png">
 
-<form id="formRegister" action="/auth/register" method="POST" novalidate>
+<form id="formRegister" novalidate>
 
 <div class="input-group">
 <span class="input-group-text">
@@ -171,12 +171,7 @@ font-size:0.85rem;
 
 <br>
 
-<?php if(isset($_GET['error'])){ ?>
-<div class="alert alert-danger">
-<?php $correo = $_GET['correo'] ?? ''; ?>
-El correo <b><?= htmlspecialchars($correo) ?></b> ya está registrado.
-</div>
-<?php } ?>
+<div id="apiRegisterError" class="alert alert-danger d-none" role="alert"></div>
 
 <a href="/login" class="btn btn-login text-white w-100 mt-2">
 <i class="bi bi-arrow-left"></i> Volver al login
@@ -216,7 +211,32 @@ input.parentElement.nextElementSibling.style.display='none';
 
 });
 
-if(!valido) e.preventDefault();
+e.preventDefault();
+if(!valido) return;
+
+const submitButton = form.querySelector('button');
+const errorBox = document.getElementById('apiRegisterError');
+submitButton.disabled = true;
+errorBox.classList.add('d-none');
+
+fetch(new URL('/api/register', window.location.origin), {
+    method: 'POST',
+    headers: {'Accept': 'application/json', 'Content-Type': 'application/json'},
+    body: JSON.stringify(Object.fromEntries(new FormData(form).entries()))
+})
+.then(async response => {
+    const payload = await response.json().catch(() => null);
+    if(!response.ok){
+        const detalles = Object.values(payload?.error?.details || {}).flat();
+        throw new Error(detalles.join(' ') || payload?.error?.message || 'No se pudo completar el registro.');
+    }
+    window.location.assign('/login');
+})
+.catch(error => {
+    errorBox.textContent = error.message;
+    errorBox.classList.remove('d-none');
+    submitButton.disabled = false;
+});
 
 });
 

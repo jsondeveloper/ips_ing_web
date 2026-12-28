@@ -1,5 +1,6 @@
 <?php
 require_once "../../middleware/auth.php";
+require_once "../../middleware/fragment.php";
 require_once "../../models/Paciente.php";
 
 $p = new Paciente();
@@ -116,7 +117,7 @@ input, select {
 
 <h3 class="mb-4"><i class="bi bi-calendar-event"></i> Registrar Cita</h3>
 
-<form id="formCita" action="../../controllers/CitaController.php?accion=guardar" method="POST" novalidate>
+<form id="formCita" novalidate>
 
 <div class="row">
 
@@ -127,7 +128,7 @@ input, select {
         <option value="">-- Seleccione un paciente --</option>
         <?php foreach($pacientes as $pac): ?>
         <option value="<?= $pac['id'] ?>" data-empresa="<?= htmlspecialchars($pac['empresa'] ?? '') ?>">
-            <?= $pac['nombre_completo'] ?>
+            <?= htmlspecialchars($pac['nombre_completo'] ?? '') ?>
         </option>
         <?php endforeach; ?>
     </select>
@@ -184,78 +185,5 @@ input, select {
 </div>
 </div>
 
-<script>
-// AUTOCOMPLETAR EMPRESA
-const pacienteSelect = document.getElementById('paciente');
-const empresaInput = document.getElementById('empresa');
-pacienteSelect.addEventListener('change', function(){
-    const empresa = this.options[this.selectedIndex].dataset.empresa || '';
-    empresaInput.value = empresa;
-});
-
-// FORMATO 12 HORAS
-function formato12h(hora){
-    let h = parseInt(hora.split(':')[0]);
-    let ampm = h >= 12 ? 'PM' : 'AM';
-    h = h % 12;
-    if(h === 0) h = 12;
-    return h + ':00 ' + ampm;
-}
-
-// HORAS DISPONIBLES
-const fechaInput = document.getElementById('fecha');
-const examenInput = document.getElementById('examen');
-const horaSelect = document.getElementById('hora');
-
-function cargarHorasDisponibles(){
-    const fecha = fechaInput.value;
-    const examen = examenInput.value;
-    if(!fecha || !examen) return;
-
-    fetch(`../../controllers/CitaController.php?accion=horas_ocupadas&fecha=${fecha}&examen=${examen}`)
-    .then(res => res.json())
-    .then(ocupadas => {
-        horaSelect.innerHTML = '<option value="">-- Seleccione una hora --</option>';
-        for(let h=8; h<=17; h++){
-            let hora24 = h.toString().padStart(2,'0') + ':00';
-            let horaMostrar = formato12h(hora24);
-            let ocupada = ocupadas.includes(hora24);
-            horaSelect.innerHTML += `
-                <option value="${fecha}T${hora24}" ${ocupada ? 'disabled' : ''} class="${ocupada ? 'hora-ocupada' : 'hora-disponible'}">
-                ${horaMostrar} ${ocupada ? '(Ocupada)' : '(Disponible)'}
-                </option>
-            `;
-        }
-    });
-}
-
-fechaInput.addEventListener('change', cargarHorasDisponibles);
-examenInput.addEventListener('change', cargarHorasDisponibles);
-
-// VALIDACIÓN FORMULARIO
-document.getElementById('formCita').addEventListener('submit', function(e){
-    const form = e.target;
-    let valido = true;
-
-    form.querySelectorAll('input,select').forEach(input=>{
-        if(!input.checkValidity()){
-            input.classList.add('is-invalid');
-            input.classList.remove('is-valid');
-            const feedback = input.nextElementSibling;
-            if(feedback && feedback.classList.contains('invalid-feedback')) feedback.style.display='block';
-            valido=false;
-        } else {
-            input.classList.remove('is-invalid');
-            input.classList.add('is-valid');
-            const feedback = input.nextElementSibling;
-            if(feedback && feedback.classList.contains('invalid-feedback')) feedback.style.display='none';
-        }
-    });
-
-    if(!valido) e.preventDefault();
-});
-</script>
-
-<script src="../../assets/js/api-client.js"></script>
 </body>
 </html>

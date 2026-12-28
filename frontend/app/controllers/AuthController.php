@@ -1,50 +1,30 @@
 <?php
 
-session_start();
+/**
+ * Crea la sesión web a partir del token que el navegador obtuvo en POST /api/login.
+ * El frontend nunca consulta usuarios ni verifica contraseñas.
+ */
+require_once __DIR__ . '/../middleware/session.php';
+require_once __DIR__ . '/../models/Usuario.php';
 
-require_once "../models/Usuario.php";
+$token = $_POST['token'] ?? '';
 
-$accion=$_GET['accion'];
-
-$usuario=new Usuario();
-
-if($accion=="login"){
-
-    $email=$_POST['email'];
-    $password=$_POST['password'];
-
-    $user=$usuario->buscarPorEmail($email);
-
-    if($user && password_verify($password,$user['password'])){
-        $_SESSION['usuario']=$user['nombre'];
-        header("Location: /");
-        exit;
-    } else {
-        // Redirigir al login con error
-        header("Location: /login");
-        exit;
-    }
-
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !is_string($token) || $token === '') {
+    header('Location: /login');
+    exit;
 }
 
-if($accion=="register"){
-
-$nombre=$_POST['nombre'];
-$email=$_POST['email'];
-$password=$_POST['password'];
-
-$existe=$usuario->buscarPorEmail($email);
-
-if($existe){
-
-header("Location: /register?error=email&correo=".urlencode($email));
-
-}else{
-
-$usuario->registrar($nombre,$email,$password);
-
-header("Location: /");
-
+try {
+    $usuario = (new Usuario($token))->actual();
+} catch (ApiException $error) {
+    error_log('Inicio de sesión rechazado: ' . $error->getMessage());
+    header('Location: /login');
+    exit;
 }
 
-}
+iniciarSesion();
+session_regenerate_id(true);
+$_SESSION['usuario'] = $usuario['nombre'] ?? '';
+$_SESSION['api_token'] = $token;
+
+header('Location: /');

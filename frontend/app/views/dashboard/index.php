@@ -9,8 +9,8 @@ $c = new Cita();
 $e = new Empresa();
 
 $empresas = $e->listar();
-$pacientes = $p->listar($empresas);
-$citas = $c->listar($pacientes);
+$pacientes = $p->listar();
+$citas = $c->listar();
 
 $totalPacientes = count($pacientes);
 $totalCitas = count($citas);

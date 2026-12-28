@@ -13,7 +13,6 @@ RewriteRule ^login/?$ frontend/app/auth/login.php [END]
 RewriteRule ^register/?$ frontend/app/auth/register.php [END]
 RewriteRule ^logout/?$ frontend/app/auth/logout.php [END]
 RewriteRule ^auth/login/?$ frontend/app/controllers/AuthController.php?accion=login [END,QSA]
-RewriteRule ^auth/register/?$ frontend/app/controllers/AuthController.php?accion=register [END,QSA]
 
 <FilesMatch "^\.">
     Require all denied

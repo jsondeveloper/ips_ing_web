@@ -3,7 +3,7 @@ require_once "../../middleware/auth.php";
 require_once "../../models/Empresa.php";
 
 $e = new Empresa();
-$empresas = $e->listarConEmpleados(); // <-- usamos el método optimizado
+$empresas = $e->listar();
 ?>
 
 <!DOCTYPE html>
@@ -111,7 +111,7 @@ input, select { border-radius:8px; border:1px solid #E6E6E6; padding:6px 10px; }
 <td class="text-center">
     <div class="d-flex justify-content-center flex-wrap gap-1">
         <button class="btn btn-guardar btn-sm btn-editar btn-lightbox" data-id="<?= $empresa['id'] ?>"><i class="bi bi-pencil-square"></i></button>
-        <a href="../../controllers/EmpresaController.php?accion=eliminar&id=<?= $empresa['id'] ?>" class="btn btn-volver btn-sm btn-eliminar" onclick="return confirm('¿Eliminar empresa?')"><i class="bi bi-trash"></i></a>
+        <button type="button" class="btn btn-volver btn-sm btn-eliminar" data-id="<?= $empresa['id'] ?>" aria-label="Eliminar empresa"><i class="bi bi-trash"></i></button>
     </div>
 </td>
 </tr>
