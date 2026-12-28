@@ -10,6 +10,8 @@ RUN npm run build
 FROM php:8.4-apache
 
 ENV LOG_CHANNEL=stderr
+# Puerto en el que escucha Apache. Cloud Run y Render lo sobrescriben con su propia variable PORT.
+ENV PORT=80
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
@@ -21,6 +23,9 @@ RUN apt-get update \
     && printf '<Directory /var/www/html>\n    AllowOverride All\n    Require all granted\n</Directory>\n<Directory /var/www/html/backend>\n    Require all denied\n</Directory>\n' > /etc/apache2/conf-available/ips-app.conf \
     && a2enconf ips-app \
     && a2enmod rewrite \
+    && sed -i 's/^Listen 80$/Listen ${PORT}/' /etc/apache2/ports.conf \
+    && sed -i 's/<VirtualHost \*:80>/<VirtualHost *:${PORT}>/' /etc/apache2/sites-available/000-default.conf \
+    && grep -q 'Listen ${PORT}' /etc/apache2/ports.conf \
     && apt-get purge -y --auto-remove $PHPIZE_DEPS \
     && rm -rf /var/lib/apt/lists/*
 
