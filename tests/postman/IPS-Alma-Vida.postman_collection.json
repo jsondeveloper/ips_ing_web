@@ -1338,11 +1338,11 @@
       ]
     },
     {
-      "name": "6. Verificación de Conectividad Cloud (Render)",
-      "description": "Carpeta autocontenida para ejecutarse contra el despliegue público en Render con: newman run <coleccion> --folder \"6. Verificación de Conectividad Cloud (Render)\" --env-var baseUrl=https://ips-ing-web.onrender.com --env-var email=... --env-var password=...",
+      "name": "6. Verificación de Conectividad Cloud (Google Cloud Run)",
+      "description": "Carpeta autocontenida para ejecutarse contra el despliegue público en Google Cloud Run con: newman run <coleccion> --folder \"6. Verificación de Conectividad Cloud (Google Cloud Run)\" --env-var baseUrl=https://ips-almavida-b3jte5r5va-ue.a.run.app --env-var email=... --env-var password=...",
       "item": [
         {
-          "name": "Cloud: login en Render (POST 200)",
+          "name": "Cloud: login en Google Cloud Run (POST 200)",
           "event": [
             {
               "listen": "test",

@@ -3,6 +3,7 @@ const { defineConfig, devices } = require('@playwright/test');
 const path = require('path');
 
 const evidenceDir = path.join(__dirname, '../../docs/qa/evidence');
+const reportDir = process.env.QA_PLAYWRIGHT_REPORT_DIR || path.join(evidenceDir, 'playwright-report');
 
 module.exports = defineConfig({
   testDir: '.',
@@ -13,7 +14,7 @@ module.exports = defineConfig({
   retries: 0,
   reporter: [
     ['list'],
-    ['html', { outputFolder: path.join(evidenceDir, 'playwright-report'), open: 'never' }],
+    ['html', { outputFolder: reportDir, open: 'never' }],
   ],
   use: {
     baseURL: process.env.QA_BASE_URL || 'http://127.0.0.1:8080',

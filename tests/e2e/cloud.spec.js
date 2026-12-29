@@ -2,9 +2,9 @@
 const { test, expect } = require('@playwright/test');
 const { EMAIL, PASSWORD, CLOUD_URL, takeScreenshot } = require('./helpers');
 
-test.describe('Verificación de conectividad con el entorno cloud (Render)', () => {
+test.describe('Verificación de conectividad con el entorno cloud (Google Cloud Run)', () => {
   test('TC-CLOUD-01: el sitio público responde y la API autentica contra el entorno desplegado', async ({ page, request }) => {
-    // 1. Disponibilidad de la interfaz desplegada en Render
+    // 1. Disponibilidad de la interfaz desplegada en Google Cloud Run
     const pageResponse = await page.goto(`${CLOUD_URL}/login`, {
       waitUntil: 'domcontentloaded',
       timeout: 90_000,
@@ -18,7 +18,7 @@ test.describe('Verificación de conectividad con el entorno cloud (Render)', () 
       .poll(() => logo.evaluate((img) => img.complete && img.naturalWidth > 0), { timeout: 30_000 })
       .toBe(true);
     await page.waitForTimeout(600);
-    await takeScreenshot(page, '18-cloud-render-login.png', { fullPage: false });
+    await takeScreenshot(page, '18-cloud-run-login.png', { fullPage: false });
 
     // 2. Comunicación cliente -> API cloud: autenticación
     const loginResponse = await request.post(`${CLOUD_URL}/api/login`, {

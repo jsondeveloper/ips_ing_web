@@ -4,8 +4,8 @@ const path = require('path');
 
 const EMAIL = process.env.QA_EMAIL || 'qa.aca.2026@example.com';
 const PASSWORD = process.env.QA_PASSWORD || 'QaAca2026!';
-const CLOUD_URL = (process.env.QA_CLOUD_URL || 'https://ips-ing-web.onrender.com').replace(/\/$/, '');
-const screenshotsDir = path.join(__dirname, '../../docs/qa/evidence/screenshots');
+const CLOUD_URL = (process.env.QA_CLOUD_URL || 'https://ips-almavida-b3jte5r5va-ue.a.run.app').replace(/\/$/, '');
+const screenshotsDir = process.env.QA_SCREENSHOTS_DIR || path.join(__dirname, '../../docs/qa/evidence/screenshots');
 
 fs.mkdirSync(screenshotsDir, { recursive: true });
 
