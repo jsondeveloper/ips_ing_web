@@ -284,3 +284,89 @@ Proyectos disponibles: `npm run test:desktop`, `npm run test:mobile`, `npm run t
 ## 6. Conclusión
 
 La Actividad 5 queda soportada con evidencia ejecutada y reproducible: 38 solicitudes Postman (34 locales + 4 cloud), 101 aserciones API locales y 11 en nube sin fallos, 20 pruebas PHPUnit (258 aserciones) aprobadas, 7 pruebas funcionales Playwright en escritorio, móvil y cloud, y 20 capturas de pantalla. Los defectos encontrados fueron corregidos y cubiertos con pruebas de regresión, dejando identificadas las recomendaciones de seguridad y el redespliegue pendiente en Render.
+
+---
+
+## 7. Anexo de figuras (evidencias visuales)
+
+Las siguientes figuras están incrustadas con rutas relativas a este documento (`docs/qa/evidence/screenshots/`). Al visualizar el documento en GitHub o en un visor de Markdown que respete rutas relativas, las imágenes se muestran directamente.
+
+### Figura 1. Pantalla de inicio de sesión (escritorio)
+
+![Figura 1. Pantalla de inicio de sesión de IPS Alma Vida](qa/evidence/screenshots/01-login-desktop.png)
+
+### Figura 2. Error de credenciales en el login
+
+![Figura 2. Mensaje de error con credenciales incorrectas](qa/evidence/screenshots/02-login-error-credenciales-desktop.png)
+
+### Figura 3. Dashboard principal
+
+![Figura 3. Dashboard con contadores y gráficas](qa/evidence/screenshots/03-dashboard-desktop.png)
+
+### Figura 4. Módulo de Empresas
+
+![Figura 4. Listado de empresas](qa/evidence/screenshots/04-empresas-listado-desktop.png)
+
+### Figura 5. Módulo de Pacientes
+
+![Figura 5. Listado de pacientes](qa/evidence/screenshots/05-pacientes-listado-desktop.png)
+
+### Figura 6. Módulo de Citas
+
+![Figura 6. Listado de citas](qa/evidence/screenshots/06-citas-listado-desktop.png)
+
+### Figura 7. Calendario de citas
+
+![Figura 7. Vista de calendario de citas](qa/evidence/screenshots/07-calendario-desktop.png)
+
+### Figura 8. Validación del formulario de empresa
+
+![Figura 8. Validación de campos obligatorios en el formulario de empresa](qa/evidence/screenshots/08-empresa-validacion-formulario.png)
+
+### Figura 9. Empresa creada desde la interfaz
+
+![Figura 9. Empresa creada y mostrada en el listado](qa/evidence/screenshots/09-empresa-creada-desktop.png)
+
+### Figura 10. Empresa eliminada
+
+![Figura 10. Listado de empresas después de eliminar la empresa de prueba](qa/evidence/screenshots/10-empresa-eliminada-desktop.png)
+
+### Figura 11. Validación del formulario de paciente
+
+![Figura 11. Validación de campos obligatorios y documento en el formulario de paciente](qa/evidence/screenshots/11-paciente-validacion-formulario.png)
+
+### Figura 12. Paciente creado desde la interfaz
+
+![Figura 12. Paciente creado y mostrado en el listado](qa/evidence/screenshots/12-paciente-creado-desktop.png)
+
+### Figura 13. Redirección al login después del cierre de sesión
+
+![Figura 13. Redirección al login tras cerrar sesión](qa/evidence/screenshots/13-logout-redirige-login-desktop.png)
+
+### Figura 14. Login en viewport móvil
+
+![Figura 14. Pantalla de login en viewport móvil](qa/evidence/screenshots/14-login-movil.png)
+
+### Figura 15. Dashboard en viewport móvil
+
+![Figura 15. Dashboard adaptable en viewport móvil](qa/evidence/screenshots/15-dashboard-movil.png)
+
+### Figura 16. Menú offcanvas en móvil
+
+![Figura 16. Menú de navegación offcanvas en móvil](qa/evidence/screenshots/16-menu-offcanvas-movil.png)
+
+### Figura 17. Módulo de Empresas en móvil
+
+![Figura 17. Listado de empresas en viewport móvil](qa/evidence/screenshots/17-empresas-movil.png)
+
+### Figura 18. Login del despliegue público en Render
+
+![Figura 18. Pantalla de login del entorno cloud Render](qa/evidence/screenshots/18-cloud-render-login.png)
+
+### Figura 19. Reporte de ejecución Newman local
+
+![Figura 19. Reporte HTML de la ejecución Newman local](qa/evidence/screenshots/19-postman-report-local.png)
+
+### Figura 20. Reporte de ejecución Newman cloud
+
+![Figura 20. Reporte HTML de la ejecución Newman cloud](qa/evidence/screenshots/20-postman-report-cloud.png)
